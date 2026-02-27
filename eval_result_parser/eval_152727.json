@@ -1,0 +1,318 @@
+{
+  "input": {
+    "candidate_file": "parser_data/152727.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "152727.docx",
+      "file_type": "docx",
+      "parsed_at": "2026-02-13T05:27:11.187113",
+      "source_content_len": 3688
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "В комнате низкие потолки",
+      "Cosine HR": 0.3381,
+      "Cosine AI": 0.189,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 24,
+        "ai_etalon_len": 986,
+        "ratio": 0.053,
+        "delta_score": -1.42
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Габариты комнаты не позволяют прыгать",
+      "Cosine HR": 0.249,
+      "Cosine AI": 0.1018,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 37,
+        "ai_etalon_len": 656,
+        "ratio": 0.098,
+        "delta_score": -1.35
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Я нахожусь не в этой комнате и могу даже не знать расположения этой комнаты",
+      "Cosine HR": 0.2816,
+      "Cosine AI": 0.2177,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 10
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 75,
+        "ai_etalon_len": 811,
+        "ratio": 0.125,
+        "delta_score": -1.31
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Карандаш лежит близко к стене\n5) Карандаш под столом/стулом/диваном и тд.\n6) Карандаш очень большой и его невозможно перепрыгнуть\n7) Я не могу прыгать по медицинским показаниям\n8) В комнате очень скользкий пол\n9) В комнате хрупкий пол\n10) В комнате идет совещание\n11) Я на каблуках\n12) Карандаш не видно или в комнате темно\n13) Я очень тороплюсь на работу и мне некогда прыгать\n14) Время после 23:00 и соседи снизу спят\n15) Это нарушает технику безопасности\n16) Карандаш в данный момент поднимают\nА также поднять карандаш или просто перешагнуть через него будет менее энергозатратно.",
+      "Cosine HR": 0.4783,
+      "Cosine AI": 0.7298,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "под стол"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "не могу прыгать",
+              "перешагнуть"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 7.75,
+      "Cosine (1..10 base)": 6.2,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.66,
+      "Length vs AI etalon": {
+        "cand_len": 583,
+        "ai_etalon_len": 258,
+        "ratio": 2.128,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.2,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

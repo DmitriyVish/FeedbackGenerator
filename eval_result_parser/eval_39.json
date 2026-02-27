@@ -1,0 +1,353 @@
+{
+  "input": {
+    "candidate_file": "parser_data/39.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "39.docx",
+      "file_type": "docx",
+      "parsed_at": "2026-02-13T05:29:05.636451",
+      "source_content_len": 4509
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Необходимо создать справочник городов cities, он нужен для того, чтобы избежать дублирования данных и минимизирует возможность ошибки и способствует расширяемости проекта.\nСоздадим таблицу cities:\nCREATE TABLE cities (\n\tid SERIAL PRIMARY KEY,\n\tname VARCHAR(100) NOT NULL,\n\ttimezone VARCHAR(50)\n);\nДля таблицы Clients:\ncity_id – INTEGER, поле должно быть FK для таблицы cities, где id соотносится с названием города.\nДобавим FK\n---------------------------------------\nALTER TABLE clients\nADD CONSTRAINT fk_clients_city_id\n FOREIGN KEY (city_id) REFERENCES cities(id) ON DELETE SET NULL;\n----------------------------------------\nсlient_id – SERIAL PRIMARY KEY, number не входит в классический sql\nage – поменять на birth_date DATE, чтобы не пришлось каждый \nгод менять возраст человека\nreg_date – лучше сделать timestampz / timestamp\nУчитывая название таблицы clients, можно в названиях полей убрать client_\nМожно добавить поле с захешированными паролями пользователей. NOT NULL. Но предпочтительнее хранить их в отдельной таблице.\nСделать login UNIQUE NOT NULL\nИзменим таблицу clients:\nДобавим новые поля:\nALTER TABLE clients\nADD COLUMN hashed_password VARCHAR(255) NOT NULL,\nADD COLUMN birth_date DATE;\n---------------------------------\nИзменим существующие поля:\nALTER TABLE clients\nALTER COLUMN reg_date TYPE TIMESTAMPTZ USING reg_date:: TIMESTAMPTZ;\n--------------------------------\nALTER TABLE clients\nALTER COLUMN reg_date SET DEFAULT CURRENT_TIMESTAMP;\n\t------------------------------\nALTER TABLE clients\n\tALTER COLUMN reg_date SET NOT NULL;\n\t------------------------------\nИзменения для login:\nALTER TABLE clients\nALTER COLUMN login SET NOT NULL;\n\t------------------------------------\nALTER TABLE clients\n\tADD CONSTRAINT clients_login UNIQUE(login)\nДобавим индексы:\n\tCREATE INDEX idx_clients_city_id ON clients(city_id)\n\tCREATE INDEX idx_clients_reg_date ON clients(reg_date DESC)",
+      "Cosine HR": 0.5283,
+      "Cosine AI": 0.7047,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "добавить поле",
+              "timestamp",
+              "default",
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key",
+              "foreign key",
+              "unique",
+              "city_id",
+              "not null",
+              "constraint"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "number",
+              "birth_date",
+              "возраст",
+              "хранить"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "справочник"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 5.7,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.45,
+      "Length vs AI etalon": {
+        "cand_len": 1887,
+        "ai_etalon_len": 986,
+        "ratio": 1.887,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.9,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Необходимо добавить таблицу для хранения исторических цен price_history.\n-------------------------------\nCREATE TABLE price_history (\n\tid SERIAL PRIMARY KEY,\n\titem_id INTEGER NOT NULL REFERENCES items(item_id) ON DELETE CASCADE,\n\tprice BIGINT NOT NULL,\n\tprice_released_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,\nCONSTRAINT price_check CHECK (price > 0)\n);\nДля определения текущей цены берется цена за последнюю дату price_released_at. Цена теперь хранится в price_history, уберем ее из items:\nALTER TABLE items DROP COLUMN item_cost;\nТакже можно добавить в таблицу items поле item_created_at\nДобавим поле is_deleted для случаев, если товар снят с продажи.\n---------------------------------\nALTER TABLE items \nADD COLUMN item_created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,\nADD COLUMN is_deleted BOOLEAN DEFAULT false;\nДобавим индексы для быстрого получения нужных данных из таблицы price_history:\nEx:Получить определенный товар на определенную дату\nCREATE INDEX idx_price_history_item_id_price_released_at ON price_history (item_id, price_released_at DESC)\n\tEx:Все товары разных категорий > 1000 руб\nCREATE INDEX idx_price_history_price ON price_history(price);\nEx:Наибольшая цена за историю среди всех товаров (Редко используется, зависит от потребностей бизнеса)\nCREATE INDEX idx_price_history_price_released_at ON price_history(price_released_at);",
+      "Cosine HR": 0.5933,
+      "Cosine AI": 0.7024,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "price_history"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 5.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.3,
+      "Length vs AI etalon": {
+        "cand_len": 1360,
+        "ai_etalon_len": 656,
+        "ratio": 2.026,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 5.8,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Требуется проверить запрос на корректность и исправить там ошибки, если они есть. Существует учебная схема HR, содержащая таблицы: employees, departments и locations Необходимо получить все отделы0, расположенные в Сеуле в которых все сотрудники, не имеющие менеджера, зарабатывают в общей сложности более 100000.\nИсправленное решение:\nSELECT D.DEPARTMENT_ID, \n\tD.DEPARTMENT_NAME,   \n\tSUM(SALARY) TOTAL_SALARY \nFROM EMPLOYEES E JOIN\n\tDEPARTMENTS D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID  \nWHERE E.MANAGER_ID IS NULL \n\tAND D.LOCATION_ID = (SELECT L.LOCATION_ID \nFROM LOCATIONS L \nWHERE CITY = 'SEOUL')  \nGROUP BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING SUM(E.SALARY) >= 100000;\nИзменения:\nТаблицы соединены через INNER JOIN\nWHERE E.MANAGER_ID IS NULL, =NULL неверный синтаксис \nВ GROUP_BY необходимо указать DEPARTMENT_ID, тк он выбран  в SELECT, все не агрегированный столбцы из SELECT должны быть в GROUP BY\nSUM(SALARY) >= 100000, тк SUM это агрегатная функция, выражение должно быть использовано в HAVING\nВ недостающих местах через элиасы обозначены таблицы полей (E.MANAGER_ID)",
+      "Cosine HR": 0.7985,
+      "Cosine AI": 0.4607,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 6,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join",
+              "inner join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "агрегатная функция",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более",
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 6,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.7,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.31,
+      "Length vs AI etalon": {
+        "cand_len": 1080,
+        "ai_etalon_len": 811,
+        "ratio": 1.32,
+        "delta_score": 0.2
+      },
+      "Оценка (final)": 6.5,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "В некоторой комнате на пол уронили карандаш. Объясните почему вы не можете через него перепрыгнуть?\nОн находится у стены / в углу комнаты.",
+      "Cosine HR": 0.6591,
+      "Cosine AI": 0.5643,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 3.25,
+      "Cosine (1..10 base)": 4.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 4.19,
+      "Length vs AI etalon": {
+        "cand_len": 138,
+        "ai_etalon_len": 258,
+        "ratio": 0.583,
+        "delta_score": -0.62
+      },
+      "Оценка (final)": 2.6,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    }
+  ]
+}

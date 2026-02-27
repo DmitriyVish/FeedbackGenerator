@@ -1,0 +1,347 @@
+{
+  "input": {
+    "candidate_file": "parser_data/752272.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "752272.docx",
+      "file_type": "docx",
+      "parsed_at": "2026-02-13T05:32:46.007083",
+      "source_content_len": 2132
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "1) Я бы использовал client_id как ключ с автоинкрементом для минимизации дублирования.\n2) Также я бы указал, что city_id является внешним ключом для сопоставления ID и города.\n3) Хранение возраста в таблице не является хорошей практикой. Лучше использовать дату рождения (birth_date), чтобы уменьшить количество изменений.\n4) Также можно было бы использовать поле full_name вместо двух колонок, но это зависит от задачи и от того, какие запросы преобладают к таблице.\nМой вариант запроса для создания таблицы:\nCREATE TABLE clients (\n    client_id SERIAL PRIMARY KEY,\n    full_name varchar(255) NOT NULL,\n    login varchar(50) UNIQUE NOT NULL,\n    city_id number REFERENCES cities(city_id),\n    birth_date DATE,\n    reg_date DATE NOT NULL\n);",
+      "Cosine HR": 0.7915,
+      "Cosine AI": 0.7356,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key",
+              "unique",
+              "client_id",
+              "city_id",
+              "not null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "number",
+              "client_id",
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.24,
+      "Length vs AI etalon": {
+        "cand_len": 740,
+        "ai_etalon_len": 986,
+        "ratio": 0.758,
+        "delta_score": -0.36
+      },
+      "Оценка (final)": 6.9,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Я бы создал ещё одну таблицу, где хранил бы уникальные данные.\n1 таблица:\nCREATE TABLE items (\n    item_id SERIAL PRIMARY KEY,\n    item_name varchar(255) NOT NULL,\n    current_cost number NOT NULL\n);\n2 таблица:\nCREATE TABLE item_prices (\n    price_id SERIAL PRIMARY KEY, -- уникальный id записи\n    item_id number REFERENCES items(item_id), -- id товара\n    price number NOT NULL, -- стоимость товара\n    start_date DATE NOT NULL, -- дата начала действия цены\n    end_date DATE -- дата окончания действия цены\n);",
+      "Cosine HR": 0.5151,
+      "Cosine AI": 0.7066,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "item_prices",
+              "start_date",
+              "end_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 5.7,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.91,
+      "Length vs AI etalon": {
+        "cand_len": 512,
+        "ai_etalon_len": 656,
+        "ratio": 0.79,
+        "delta_score": -0.31
+      },
+      "Оценка (final)": 5.6,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "1) manager_id = NULL — необходимо использовать IS NULL для проверки.\n2) Использование SUM(SALARY) — если мы хотим выполнить условие после группировки с агрегирующей функцией, необходимо использовать HAVING.\n3) Неправильная группировка. Правильно будет выполнить группировку так: GROUP BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME.\nМой вариант запроса:\nSELECT \n    D.DEPARTMENT_ID,\n    D.DEPARTMENT_NAME,\n    SUM(E.SALARY) AS TOTAL_SALARY\nFROM \n    EMPLOYEES E\nJOIN \n    DEPARTMENTS D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nWHERE \n    E.MANAGER_ID IS NULL\n    AND D.LOCATION_ID = (\n        SELECT LOCATION_ID\n        FROM LOCATIONS\n        WHERE CITY = 'SEOUL'\n    )\nGROUP BY \n    D.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING \n    SUM(E.SALARY) >= 100000;",
+      "Cosine HR": 0.6579,
+      "Cosine AI": 0.822,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 6,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 6,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 8.3,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.73,
+      "Length vs AI etalon": {
+        "cand_len": 742,
+        "ai_etalon_len": 811,
+        "ratio": 0.918,
+        "delta_score": -0.12
+      },
+      "Оценка (final)": 6.6,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Я бы не смог перепрыгнуть карандаш из-за стены, около которой он находится.",
+      "Cosine HR": 0.8234,
+      "Cosine AI": 0.5313,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 3.25,
+      "Cosine (1..10 base)": 8.3,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.79,
+      "Length vs AI etalon": {
+        "cand_len": 75,
+        "ai_etalon_len": 258,
+        "ratio": 0.365,
+        "delta_score": -0.95
+      },
+      "Оценка (final)": 4.8,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    }
+  ]
+}

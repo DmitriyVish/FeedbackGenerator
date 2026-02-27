@@ -1,0 +1,319 @@
+{
+  "input": {
+    "candidate_file": "parser_data/89.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "89.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:34:11.653488",
+      "source_content_len": 1380
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Проверка на NULL",
+      "Cosine HR": 0.2199,
+      "Cosine AI": 0.2149,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 16,
+        "ai_etalon_len": 986,
+        "ratio": 0.045,
+        "delta_score": -1.43
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Агрегация в where, а не having",
+      "Cosine HR": 0.1736,
+      "Cosine AI": 0.1573,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "агрегация"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.54,
+      "Length vs AI etalon": {
+        "cand_len": 30,
+        "ai_etalon_len": 656,
+        "ratio": 0.087,
+        "delta_score": -1.37
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "В group by не все поля выборки",
+      "Cosine HR": 0.2955,
+      "Cosine AI": 0.2647,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "не все поля"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 9
+      },
+      "Criteria (1..10)": 1.9,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.27,
+      "Length vs AI etalon": {
+        "cand_len": 30,
+        "ai_etalon_len": 811,
+        "ratio": 0.071,
+        "delta_score": -1.39
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Неявный JOIN\n5. Подзапрос может несколько строк вернуть\nИсправленный запрос:\nSELECT\nd.department_id,\nd.department_name,\nSUM(e.salary) AS total_salary\nFROM employees e\nJOIN departments d\nON e.department_id = d.department_id\nJOIN locations l\nON d.location_id = l.location_id\nWHERE e.manager_id IS NULL\nAND l.city = 'SEOUL'\nGROUP BY\nd.department_id,\nd.department_name\nHAVING SUM(e.salary) > 100000;\n4.\nВысота карандаша ≈ 0, следовательно, порог препятствия равен 0.\nЛюбой прыжок через 0 эквивалентен отсутствию прыжка, то есть\nперепрыгнуть - значит ничего не сделать.",
+      "Cosine HR": 0.2046,
+      "Cosine AI": 0.4863,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "следовательно"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 2.35,
+      "Length vs AI etalon": {
+        "cand_len": 564,
+        "ai_etalon_len": 258,
+        "ratio": 2.062,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 1.8,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    }
+  ]
+}

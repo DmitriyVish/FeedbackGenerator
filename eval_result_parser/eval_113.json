@@ -1,0 +1,332 @@
+{
+  "input": {
+    "candidate_file": "parser_data/113.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "113.docx",
+      "file_type": "docx",
+      "parsed_at": "2026-02-13T05:25:22.186876",
+      "source_content_len": 2712
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Возраст лучше хранить в виде даты рождения, иначе придётся каждый год менять записи.\nМожно добавить поля «Отчество» и «Пароль». \nВ случае, если мы добавляем пароль, можно вынести пароль и логин в отдельную таблицу. Пароль лучше хранить в к-л преобразованном виде для безопасности.\nДлину имени и фамилии можно уменьшить. Вряд ли у кого-то в имени будет больше 100 символов.",
+      "Cosine HR": 0.7233,
+      "Cosine AI": 0.4948,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "возраст",
+              "хранить"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "вынести"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 6.1,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.65,
+      "Length vs AI etalon": {
+        "cand_len": 372,
+        "ai_etalon_len": 986,
+        "ratio": 0.396,
+        "delta_score": -0.91
+      },
+      "Оценка (final)": 3.7,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Можно добавить поле «Дата обновления цены», в которое записывать дату, в которую цена обновилась до текущий, и каждый раз вместо того, чтобы обновлять запись в таблице, добавлять новую.",
+      "Cosine HR": 0.4659,
+      "Cosine AI": 0.2967,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 185,
+        "ai_etalon_len": 656,
+        "ratio": 0.313,
+        "delta_score": -1.03
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "1. Нас не просят вывести суму зарплат, только отделы. Строчка в заголовке select \"sum(salary) total_salary не нужна.\n2. Неявное объединение таблиц обычно не приветствуется. Лучше использовать join..on.\n3. Manager=null - это не законно. Manager is null.\n4. And sum(salary) >= 100000 - агрегирующие функции используются в having. Вместо этого дальше, в group by, стоит написать: Having sum(salary) >= 100000",
+      "Cosine HR": 0.6502,
+      "Cosine AI": 0.6329,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 5,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 5,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 4.4,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 4.73,
+      "Length vs AI etalon": {
+        "cand_len": 405,
+        "ai_etalon_len": 811,
+        "ratio": 0.517,
+        "delta_score": -0.72
+      },
+      "Оценка (final)": 3.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Рассмотрим варианты:\n1. Мы знаем, в какой комнате упал карадндаш и можем до него добраться.\nТогда проблема, очевидно, в самой комнате или в карандаше (если свойства карандаша вообще способны меняться, например, его размер).\nВ частности, мы не сможем перепрыгнуть карандаш, если его больше нет (упал на пол, отскочил, упал в измельчитель, всё). Или если он выпал за текстуры и теперь падает в пустоту. Или если на полу лежит ковер, и карандаш упал на ковёр, а не на пол: так не выполняется условие с падением на пол, а, следовательно, и перепрыгнуть через лежащий на полу карандаш мы не можем.\nРазмеры комнаты и её наполнение тоже могут быть любыми. В частности, если карандаш упадёт под что-то, что мы физически или при помощи приборов не можем перепрыгнуть, то это успех. \nНадо понимать, что если мы находимся снаружи комнаты, то нам достаточно не мочь перепрыгнуть комнату, чтобы не мочь перепрыгивать карандаш.\n2. Мы не знаем, в какой комнате карандаш или не можем до него добраться.\nТогда вполне понятно, почему мы не можем через него перепрыгнуть. Мы или просто не знаем о его существовании (не видели или не знаем, что он упал), или же просто не дойдём до места, где находится карандаш и где надо его перепрыгивать.\nКонечно, мы можем попытаться найти нужную комнату, но так как комната \"некоторая\", мы не можем точно сказать, сколько времени уйдёт на поиск. Оно правда нам надо?\nЕщё один редкий вариант: мы не можем перепрыгнуть карандаш из-за каких-либо психологических особенностей. Например, особая реакция на карандаши, заставляющая человека при виде падающего карандаша упасть ничком и лежать рядом, подбадривая карандаш и призывая не мириться со сложившейся ситуацией.",
+      "Cosine HR": 0.4401,
+      "Cosine AI": 0.784,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "так как",
+              "следовательно",
+              "тогда"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 7.4,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.83,
+      "Length vs AI etalon": {
+        "cand_len": 1680,
+        "ai_etalon_len": 258,
+        "ratio": 5.938,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.3,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "input": {
+    "candidate_file": "parser_data/42782723.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "42782723.txt",
+      "file_type": "txt",
+      "parsed_at": "2026-02-13T05:29:28.781578",
+      "source_content_len": 1699
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Изменения:\n1) Добавить элемент phone с номером телефона.\n2) Добавить условия NOT NULL для имени, фамилии, почты и номера телефона.\n3) Добавить UNIQUE для элементов client_id и login.\n4) Уменьшить количество символов для имени и фамилии до 60.\n5) Для возраста использовать integer вместо number. Добавить ограничения для возраста от 14 до 110.",
+      "Cosine HR": 0.6759,
+      "Cosine AI": 0.7444,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "phone"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "unique",
+              "client_id",
+              "not null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "number",
+              "client_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 6.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.47,
+      "Length vs AI etalon": {
+        "cand_len": 342,
+        "ai_etalon_len": 986,
+        "ratio": 0.366,
+        "delta_score": -0.95
+      },
+      "Оценка (final)": 5.5,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Нужно создать для дополнительную таблицу, в которой записываются изменённые цены товара и даты этих изменений.\nПример таблицы:\nprice_history(\n\t\tprice_change_id NUMBER PRIMARY KEY, \n\t\titem_id NUMBER,\n\t\tprice NUMBER,\n\t\tdate DATE,\n\t\tFOREIGN KEY (item_id) REFERENCES items(item_id)\n);",
+      "Cosine HR": 0.4612,
+      "Cosine AI": 0.6163,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "price_history"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "foreign key",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 3.7,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 3.97,
+      "Length vs AI etalon": {
+        "cand_len": 280,
+        "ai_etalon_len": 656,
+        "ratio": 0.452,
+        "delta_score": -0.82
+      },
+      "Оценка (final)": 3.1,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "1) Неправильное имя таблицы: EMPLOYEE нажно заменить на EMPLOYEES.\n2) Всесто условия MANAGER_ID = NULL  должно быть условие MANAGER_ID IS NULL.\n3) SUM(SALARY) в WHERE - агрегатные функции нельзя использовать в WHERE\n4) Нет DEPARTMENT_ID в GROUP BY\n5) Нет связи с таблицей locations\nИсправленный запрос:\nSELECT D.DEPARTMENT_ID,\n       D.DEPARTMENT_NAME,\n       SUM(E.SALARY) AS TOTAL_SALARY\nFROM EMPLOYEES E\nJOIN DEPARTMENTS D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nJOIN LOCATIONS L ON D.LOCATION_ID = L.LOCATION_ID\nWHERE L.CITY = 'SEOUL'\n  AND E.DEPARTMENT_ID IN (\n      SELECT DEPARTMENT_ID\n      FROM EMPLOYEES\n      WHERE MANAGER_ID IS NULL\n  )\nGROUP BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING SUM(E.SALARY) > 100000;",
+      "Cosine HR": 0.4915,
+      "Cosine AI": 0.9422,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 6,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employee",
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": true,
+            "matched_keywords": [
+              "in"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 6,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 10.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 8.92,
+      "Length vs AI etalon": {
+        "cand_len": 720,
+        "ai_etalon_len": 811,
+        "ratio": 0.892,
+        "delta_score": -0.16
+      },
+      "Оценка (final)": 7.8,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Я не могу перепрыгнуть через карандаш, потому что:\n1) не могу попасть в комнату, так как она может быть заперта.\n2) карандаш поднимут до того как я окажусь в комнате.\n3) карандаш, если это обычный карандаш, является слишком маленьким объектом, чтобы прыжок для перемещения над ним был применим и необходим.",
+      "Cosine HR": 0.4686,
+      "Cosine AI": 0.8008,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "потому что",
+              "так как"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 7.8,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.11,
+      "Length vs AI etalon": {
+        "cand_len": 306,
+        "ai_etalon_len": 258,
+        "ratio": 1.167,
+        "delta_score": 0.1
+      },
+      "Оценка (final)": 6.2,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

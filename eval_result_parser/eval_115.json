@@ -1,0 +1,340 @@
+{
+  "input": {
+    "candidate_file": "parser_data/115.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "115.sql",
+      "file_type": "sql",
+      "parsed_at": "2026-02-13T05:25:26.316705",
+      "source_content_len": 4412
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [
+    "Вопрос 3: у кандидата нет ответа или пусто.",
+    "Вопрос 4: у кандидата нет ответа или пусто."
+  ],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "1. В колонке client_id ставил бы секвенсом значениеи изменил констрейнт unique на первичный ключ. Он содержит в себе сразу два констрейнта unique и not null.\n1.2. В колонках client_name, client_surname, login тип данных varchar(количество символов) Oracle. Я бы заменил на пресловутый байтовый varchar2. Да и вдобавок сами Oracle не рекомеднуют использовать тип данных varchar.\n1.3. В колонке age изменил бы тип данных на DATE. Было бы удобно делать рассылки на день рождения клиента с текстом \"Поздравляем с ДР!\" Естетсвенное pl/sql блоком, может джобом.\n1.4. В колонке reg_date дописал бы стандартное значение - sysdate. Т.е. reg_date date default sysdate.\n1.5. Считаю, что стоит добавить сущность тип документа document_id и добавлять значение id, который указал клиент (в интерфейсе выбирается название тип документа (паспорт, загран паспорт и прочее), а в таблицу сохраняется id). Мы ведь солидная компанию.\n1.6. Считаю, что стоит добавить сущность пол клиента gender_client и добавлять значение id, который указал клиент (в интерфейсе выбирается мужской/женский) , а в таблицу сохраняется id). Было бы полезно для сбора статистики покупок по гендеру.\n1.7. Считаю, что МОЖНО добавить сущность отчество клиента. И в целом столбцы с информацией о имени клиента переименовать client_name => f_name, client_surname => m_name, новый столбец с отчеством m_name varchar2(255),. Отчество пригодиться для рассылок с официальным обращением.\n1.8. Cчитаю, что стоит добавить сущность номер телефона клиента phone_number varchar2(200).\n1.9. Считаю, что стоит добавить сущность имейл клиента email_client varchar2(200) constraint check_client_email check (instr(email_client,'@')>0)). Указание имейла для рассылок.\n2.",
+      "Cosine HR": 0.6555,
+      "Cosine AI": 0.7015,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "номер телефона",
+              "default"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "первичный ключ",
+              "unique",
+              "client_id",
+              "not null",
+              "constraint"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "тип данных",
+              "client_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "check"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 5.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.38,
+      "Length vs AI etalon": {
+        "cand_len": 1708,
+        "ai_etalon_len": 986,
+        "ratio": 1.711,
+        "delta_score": 0.44
+      },
+      "Оценка (final)": 6.8,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "1. Необходимо добавить первичный ключ на столбец item_id, чтобы можно было ссылаться на таблицу.\n2.2. В колонке item_cost стоит тип данных number. Я бы заменил его на number(15.2), т.е. придал размерность для копеек. Потому что скидки, которые будут применяться могу срезать цену и до копеек. Тут 2 символа отвел бы на копейки. Больше нет необходимости.\nДа и не всегда округлять цену в большую сторону это приемущество. Ведь цена 99999999.84 выгляди лучше чем 100000000. На авито даже ставят аренду квартиры не 25000, а 248000. Хотя, по сути, платишь все равно 25000))\n2.3. В колонке item_cost добавил бы констрейнт not null. А то кто-нибудь заберет товар бесплатно, воспользовавшись нашей ошикбой.\n2.4. --Глядя на эту таблицу вы вспоминаете, что мы живём в рыночной экономике и цена, если не каждый день, то каждый месяц может меняться. К примеру, сезонные повышения цен или наоборот скидки (перед началом учебного года или новым годом).\nДля ввода цены, которая скачет по законам рыночной экономики, я создал бы промежуточную таблицу items_price\ncreate table items_price\n(id number constraint pk_item_price_id primary key,--первичный ключ\nitem_id number constraint  fk_item_price_item_id references items(item_id), -- внешний ключ на парент таблицу  items и столбец item_id\nitem_name varchar2(255), --наименование товара\nitem_cost_fix number(15,2) constraint n_n_item_cost not null, -- цена не может быть Null\ndate_price timestamp default sysdate); -- дата ввода цены. Если цена меняется несколько раз в день, то тип данных таймстам даст возможность отследить этот моммент.\nВ эту таблицу посредством интерфейса будет вносится информация об изменении цены на определенный товар. \nКаждое изменение цены это новая строка. \nЭта информация позволит собрать данные о ценах за на товар определенный период. \nЦель таблицы items_price содержать в себе накопительную иноформацию об изменении цены на любой товар. Эта таблица позволит не захламлять основную таблицу items.\nВ главной таблице items будет выводиться актуальная на текущее время цена на товар.\n3. Задание\nselect d.department_name, sum(salary)\n  from departments d\n  join employees e\n    on (d.department_id = e.department_id)\n where exists (select 1\n          from locations l\n         where l.location_id = d.location_id\n           and upper(city) = 'SEOUL')\n   and e.manager_id is null having sum(salary) >= 100000\n group by d.department_name;\n4. Задание\nПрыгнуть через карандаш не получится, потому что он мог упасть у в плотную к стене. Или же мог упасть на пол в комнате, \nкоторая находится в другом городе и поэтому прыжок не будет реализован. Также, есть вероятность того, что прыгать, в целом не хочется. Зачем?",
+      "Cosine HR": 0.8521,
+      "Cosine AI": 0.7068,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "цена меняется",
+              "изменение цен",
+              "скидки",
+              "сезонные"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "внешний ключ",
+              "первичный ключ",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 8.9,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 8.15,
+      "Length vs AI etalon": {
+        "cand_len": 2672,
+        "ai_etalon_len": 656,
+        "ratio": 3.939,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 8.6,
+      "Комментарий": "Ответ полностью соответствует эталону: точная аргументация, корректные термины, логичная структура."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "",
+      "Cosine HR": null,
+      "Cosine AI": null,
+      "Эталон выбран": null,
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 10
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": null,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": null,
+      "Length vs AI etalon": {
+        "cand_len": 0,
+        "ai_etalon_len": 0,
+        "ratio": null,
+        "delta_score": 0.0
+      },
+      "Оценка (final)": null,
+      "Комментарий": "Нет данных для оценки (нет эталона и/или ответа кандидата)."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "",
+      "Cosine HR": null,
+      "Cosine AI": null,
+      "Эталон выбран": null,
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 3.25,
+      "Cosine (1..10 base)": null,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": null,
+      "Length vs AI etalon": {
+        "cand_len": 0,
+        "ai_etalon_len": 0,
+        "ratio": null,
+        "delta_score": 0.0
+      },
+      "Оценка (final)": null,
+      "Комментарий": "Нет данных для оценки (нет эталона и/или ответа кандидата)."
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "input": {
+    "candidate_file": "parser_data/74.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "74.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:32:33.897538",
+      "source_content_len": 2228
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Я бы внесла некоторые изменения:\n1. Добавила бы отчество и назвала бы поля для ФИО first_name,\nmiddle_name, last_name\n2. Добавила бы контактные данные email, phone_number\n3. Добавила бы даты update_date – дата обновления данных в профиле,\nlast_login_date – дата последней активности\n4. Возраст заменила бы на дату рождения birth_date, чтобы всегда можно\nбыло посчитать актуальный возраст",
+      "Cosine HR": 0.6697,
+      "Cosine AI": 0.7502,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "email",
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "birth_date",
+              "возраст"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 6.7,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.07,
+      "Length vs AI etalon": {
+        "cand_len": 387,
+        "ai_etalon_len": 986,
+        "ratio": 0.41,
+        "delta_score": -0.88
+      },
+      "Оценка (final)": 4.2,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Я бы добавила таблицу для хранения истории следующим образом\nТак в таблице item_costs будут все стоимости для каждого товара, где\nstart_date – время начала действия этой стоимости, а время конца действия –\nэто время начала следующей по времени стоимости для этого товара (если\nтакая есть), либо текущий момент. Действующей стоимостью для товара\nбудет стоимость с наибольшим временем начала.",
+      "Cosine HR": 0.8016,
+      "Cosine AI": 0.6496,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "start_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 7.8,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.3,
+      "Length vs AI etalon": {
+        "cand_len": 390,
+        "ai_etalon_len": 656,
+        "ratio": 0.612,
+        "delta_score": -0.58
+      },
+      "Оценка (final)": 4.7,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Изменения выделены жёлтым. Пояснения: во-первых для LOCATION_ID я\nбы вместо ‘=’ использовала ‘IN’, так как, возможно, существует несколько\nлокаций в Сеуле. Во-вторых, условие для суммарной зарплаты должно быть\nв блоке HAVING, так как суммирование будет по сгруппированным записям.\nВ-третьих, DEPARTMENT_ID должен либо быть полем группировки (после\nGROUP BY), либо не использоваться в выборке (после SELECT), я выбрала\nпервый вариант, так как группировать по числу быстрее, чем по строке.\nТакже в условии сказано ‘более 100000’, поэтому ‘>=’ я заменила на ‘>’.\nSELECT\nDEPARTMENT_ID,\nDEPARTMENT_NAME,\nSUM(SALARY) TOTAL_SALARY\nFROM EMPLOYEE E, DEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID\nAND MANAGER_ID = NULL\nAND LOCATION_ID IN (SELECT LOCATION_ID\nFROM LOCATIONS\nWHERE CITY = 'SEOUL')\n--AND SUM(SALARY) >= 100000\nGROUP BY DEPARTMENT_ID, DEPARTMENT_NAME\nHAVING SUM(SALARY) > 100000",
+      "Cosine HR": 0.7409,
+      "Cosine AI": 0.3308,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 5,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employee"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": true,
+            "matched_keywords": [
+              "in"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более",
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 5,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 6.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.2,
+      "Length vs AI etalon": {
+        "cand_len": 888,
+        "ai_etalon_len": 811,
+        "ratio": 1.092,
+        "delta_score": 0.06
+      },
+      "Оценка (final)": 4.6,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Во-первых, карандаш уронили «в некоторой комнате», значит, существует\nдостаточно большая вероятность, что я в этой комнате не нахожусь. Тогда\nвсе зависит от того, могу ли я попасть в эту комнату. Рассмотрим два случая.\nЕсли я не могу попасть в комнату, то единственный способ перепрыгнуть\nчерез карандаш – это перепрыгнуть через здание, где он лежит. Это\nневозможно. Если я могу оказаться в комнате до того, как карандаш будет\nподнят, то я не смогу через него перепрыгнуть, если он лежит в углу комнаты\nвплотную к стене.",
+      "Cosine HR": 0.4464,
+      "Cosine AI": 0.8017,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "вплотную"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "вплотную к стене"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "тогда"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 0
+      },
+      "Criteria (1..10)": 10.0,
+      "Cosine (1..10 base)": 7.8,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 8.46,
+      "Length vs AI etalon": {
+        "cand_len": 520,
+        "ai_etalon_len": 258,
+        "ratio": 1.91,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 8.0,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

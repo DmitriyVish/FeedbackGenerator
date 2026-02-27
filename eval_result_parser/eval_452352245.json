@@ -1,0 +1,358 @@
+{
+  "input": {
+    "candidate_file": "parser_data/452352245.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "452352245.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:29:53.594072",
+      "source_content_len": 5360
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "1) Нет ограничений для первичного ключа (client_id) — это\nнарушение сущностной целостности;\nНеобходимо добавить обозначение, что данное поле является первичным\nключом (PRIMARY KEY). Ещё нужно добавить ограничение, чтобы\nпервичный ключ никогда не мог быть пуст (NOT NULL).\n2) В зависимости от используемой БД, необходимо либо использовать\nтип данных SERIAL (в postgresql), либо устанавливать\nAUTO_INCREMENT (в таких БД как MySQL) для первичного\nключа;\nВ PostgreSQL ключевое слово SERIAL используется для автоматической\nгенерации возрастающих числовых значений в столбце.\n3) Не указано, что поле city_id является внешним ключом — это\nнарушение ссылочной целостности;\nНеобходимо указать имя связанной таблицы и имя столбца из этой\nтаблицы, на который будет указывать внешний ключ.\n4) Также для внешнего ключа не установлено действие при удалении\nили изменении связанной строки из главной таблицы — это будет\nнарушение ссылочной целостности;\nПо умолчанию устанавливается опция NO ACTION, которая выдаст\nошибку при удалении связанной строки в главной таблице. Необходимо\nустановить null (SET NULL) в поле внешнего ключа или значения по\nумолчанию (SET DEFAULT) при удалении записи из главной таблицы.\n5) Поле ввода возраста лучше заменить на дату рождения;\nДля даты рождения должны быть установлены ограничения, например,\nчтобы нельзя было поставить дату больше сегодняшней.\n6) Не установлено значение по умолчанию для даты регистрации\n(reg_date) — это нарушение доменной целостности;\nДолжно быть быть установлено значение по умолчанию для столбца\nreg_date при помощи атрибута DEFAULT.\n7) Не установлено ограничения уникальности для поля login —\nнарушение пользовательской (бизнес-целостности);\nПоле login должно иметь уникальное значение, этого можно достичь,\nнапример при помощи атрибута UNIQUE в postgresql;\n8) Поле login лучше переименовать в client_username, так как\nнекоторые системы могут интерпретировать login как специальное\nслово;\n9) У пользователя нет пароля — это нарушение пользовательской\n(бизнес-целостности);\nДля дальнейшей аутентификации пользователя, должны иметься\nсоответствующие данные, например логин и пароль.\n10) Не установлены ограничения на пустые поля — нарушение\nдоменной целостности.\nВ данной таблице все поля, кроме фамилии и внешнего ключа\n(client_surname, city_id), не могут быть пустыми и должны быть\nустановлены ограничения NOT NULL.\nПример исправленной схемы БД:\nclients (\nclient_id SERIAL PRIMARY KEY NOT NULL,\n--уникальный id клиента\nclient_name varchar(255) NOT NULL, --имя\nклиента\nclient_surname varchar(255), --фамилия клиента\nclient_username varchar(30) UNIQUE NOT NULL,\n--логин, который придумал клиент\nclient_password varchar(255) NOT NULL, --пароль,\nкоторый придумал клиент (храним в виде хэша с\nдобавлением соли)\nFOREIGN KEY city_id number REFERENCES\nCity (Id) ON DELETE SET NULL, --id города, который указал\nклиент\ndate_of_birth date NOT NULL, --дата рождения\nreg_date date DEFAULT date.now, --дата\nрегистрации на сайте\nCONSTRAINT valid_birth_date CHECK (date_of_birth <=\nCURRENT_DATE)\n)",
+      "Cosine HR": 0.7459,
+      "Cosine AI": 0.6241,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "date_of_birth",
+              "дата рождения",
+              "default"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "первичный ключ",
+              "primary key",
+              "внешний ключ",
+              "foreign key",
+              "unique",
+              "client_id",
+              "city_id",
+              "not null",
+              "constraint",
+              "ограничение"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "тип данных",
+              "number",
+              "заменить",
+              "client_id",
+              "дата рождения"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "check"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 6.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.08,
+      "Length vs AI etalon": {
+        "cand_len": 3028,
+        "ai_etalon_len": 986,
+        "ratio": 3.01,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.6,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Для начала необходимо изменить тип данных для стоимости товара с\nnumber на decimal (этот тип данных используется для величин, для\nкоторых необходимо сохранить повышенную точность) или другие,\nнапример, smallmoney (decimal(10, 4)) или money (decimal(19, 4)) в\nTransact-SQL (Microsoft SQL Server), а также money в PostgreSQL.\nЕстественно необходимо добавить необходимые ограничения для всех\nполей, чтобы не было нарушений целостности.\nХранение истории изменений стоимости товара можно сделать\nдвумя вариантами:\n1) С точки зрения реляционной алгебры лучше хранить цену в\nтаблице с историей:\nitems (\nitem_id SERIAL PRIMARY KEY NOT NULL,\n--уникальный id товара\nitem_name varchar(255) NOT NULL, --наименование\nтовара\n)\nhistory_cost (\nhistory_id SERIAL PRIMARY KEY UNIQUE NOT NULL,\n--уникальный id записи\nFOREIGN KEY item_id number REFERENCES items\n(item_id) ON DELETE SET NULL, -- id товара\nitem_cost number NOT NULL CHECK (item_cost > 0),\n--стоимость товара\ndate_changed date NOT NULL, --дата изменении цены\nна товар\nCONSTRAINT valid_date_changed CHECK (date_changed <=\nCURRENT_DATE)\n)\n2) С точки зрения производительности актуальную цену можно\nхранить в таблице товаров (items), а историю в отдельной таблице.\nЭтот вариант оправдан только в случае, если соединение (join) с\nтаблицей истории сильно влияет на производительность:\nitems (\nitem_id SERIAL PRIMARY KEY UNIQUE NOT NULL,\n--уникальный id товара\nitem_name varchar(255) NOT NULL, --наименование\nтовара\nitem_cost number NOT NULL CHECK (item_cost > 0),\n--стоимость товара\n)\nhistory_cost (\nhistory_id SERIAL PRIMARY KEY UNIQUE NOT NULL,\n--уникальный id записи\nFOREIGN KEY item_id number REFERENCES items\n(item_id) ON DELETE SET NULL, -- id товара\ndate_changed date NOT NULL, --дата изменении цены\nна товар\nCONSTRAINT valid_date_changed CHECK (date_changed <=\nCURRENT_DATE)\n)",
+      "Cosine HR": 0.6358,
+      "Cosine AI": 0.5918,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "foreign key",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 4.1,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 4.25,
+      "Length vs AI etalon": {
+        "cand_len": 1823,
+        "ai_etalon_len": 656,
+        "ratio": 2.701,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 4.8,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "SELECT D.DEPARTMENT_ID,\nDEPARTMENT_NAME,\nSUM(SALARY) AS TOTAL_SALARY\nFROM EMPLOYEES AS E JOIN DEPARTMENTS AS D\nON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nWHERE MANAGER_ID = NULL\nAND D.LOCATION_ID = (SELECT LOCATION_ID\nFROM LOCATIONS WHERE CITY = 'SEOUL')\nGROUP BY D.DEPARTMENT_ID, DEPARTMENT_NAME\nHAVING SUM(SALARY) > 100000;",
+      "Cosine HR": 0.2455,
+      "Cosine AI": 0.787,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 6
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 7.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.63,
+      "Length vs AI etalon": {
+        "cand_len": 319,
+        "ai_etalon_len": 811,
+        "ratio": 0.415,
+        "delta_score": -0.88
+      },
+      "Оценка (final)": 4.8,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Карандаш положили вплотную к стене или в комнату с карандашом\nне возможно попасть, поэтому и перепрыгнуть через карандаш не\nвозможно.",
+      "Cosine HR": 0.8292,
+      "Cosine AI": 0.5392,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "вплотную",
+              "положили вплотную"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "вплотную к стене"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "поэтому"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 0
+      },
+      "Criteria (1..10)": 10.0,
+      "Cosine (1..10 base)": 8.4,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 8.88,
+      "Length vs AI etalon": {
+        "cand_len": 133,
+        "ai_etalon_len": 258,
+        "ratio": 0.566,
+        "delta_score": -0.65
+      },
+      "Оценка (final)": 6.5,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

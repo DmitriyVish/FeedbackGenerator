@@ -1,0 +1,358 @@
+{
+  "input": {
+    "candidate_file": "parser_data/2777577.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "2777577.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:28:22.621092",
+      "source_content_len": 3502
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Если «number» тут не просто схематичное рандомное слово, а использованный тип данных, то нет\nтакого типа в SQL. Есть NUMERIC, но тут он явно не нужен. В столбце client_id тип данных должен\nбыть INT (целое число) с указанием того, что это ключевое поле PRIMARY KEY и автозаполнением\nAUTO_INCREMENT.\nТип данных city_id нужно указать INT и указать свойство «внешний ключ» FOREIGN KEY, тк таблица\nочевидно связана с некой таблицей «cities».\nТип данных для «age» соответственно INT.\nВ reg_date добавить DEFAULT NOW() после «DATE» или DEFAULT CURRENT_DATE() для\nавтоматической простановки даты.\nНасчет вопроса о смысле полей. Логин есть, а пароля нет. Странно. Для авторизации на сервисе\nдобавить еще столбец пароль с типом данных VARCHAR.\nНе знаю об этом ли задание, но вместо возраста я бы сделал дату рождения. Так и возраст\nвысчитать не проблема без создания полей под это, и магазин будет знать дату рождения, чтобы\nдопустить к товарам с ограничением по возрасту или чтобы предлагать скидки по случаю ДР. В\nплане памяти мы всё равно занимаем одно поле, но функций получаем больше.",
+      "Cosine HR": 0.6493,
+      "Cosine AI": 0.7034,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "default"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key",
+              "внешний ключ",
+              "foreign key",
+              "client_id",
+              "city_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "тип данных",
+              "int",
+              "number",
+              "client_id",
+              "возраст"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 5.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.84,
+      "Length vs AI etalon": {
+        "cand_len": 1079,
+        "ai_etalon_len": 986,
+        "ratio": 1.092,
+        "delta_score": 0.06
+      },
+      "Оценка (final)": 5.2,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Сразу снова исправлю тип данных item_id с number на INT с указанием PRIMARY KEY\nAUTO_INCREMENT\nТип данных item_cost - DECIMAL(8, 2) если размера будет достаточно, 8 для примера, я не знаю\nкакого порядка цены у инет-магаза.\nДля ведения указанной в задании статистики необходимо фиксировать ценообразование с датой\nустановки цены. Как минимум нужна таблица с ценами и датами.\nprices (\nprice_id INT PRIMARY KEY AUTO_INCREMENT,\nitem_id INT,\nprice DECIMAL(8, 2),\ndate_price DATE CURRENT_DATE(),\nFOREIGN KEY (item_id) REFERENCES items (item_id)\n);\nАктуальная цена товара будет доставаться по id товара и последней дате изменения.",
+      "Cosine HR": 0.6812,
+      "Cosine AI": 0.749,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "foreign key",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 6.6,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.46,
+      "Length vs AI etalon": {
+        "cand_len": 623,
+        "ai_etalon_len": 656,
+        "ratio": 0.952,
+        "delta_score": -0.07
+      },
+      "Оценка (final)": 4.7,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "7я строка: надо manager_id IS NULL, а не «= NULL».\n4я строка: таблица называется не «employee», a «employees».\nсумма зарплаты по условию строго больше 100000, значит знак >, а не >=.\nвыборку по зарплате надо осуществить после группировки в части «HAVING»\nскорректированный запрос из задания:\nSELECT department_id, department_name\nFROM employees e, departments d\nWHERE e.department_id = d.department_id\nAND manager_id IS NULL\nAND location_id IN (SELECT location_id FROM locations WHERE city = 'SEOUL')\nGROUP BY department_id, department_name\nHAVING SUM(salary) > 100000;\nЯ бы написал:\nSELECT department_id, department_name\nFROM\nemployees e\nINNER JOIN departments d\nON e.department_id = d.department_id\nWHERE manager_id IS NULL\nAND location_id IN (SELECT location_id FROM locations WHERE city = 'SEOUL')\nGROUP BY department_id, department_name\nHAVING SUM(salary) > 100000;",
+      "Cosine HR": 0.5449,
+      "Cosine AI": 0.9158,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 7,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join",
+              "inner join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employee",
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": true,
+            "matched_keywords": [
+              "in"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              ">=",
+              "строго больше"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 7,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 7.3,
+      "Cosine (1..10 base)": 10.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 9.19,
+      "Length vs AI etalon": {
+        "cand_len": 870,
+        "ai_etalon_len": 811,
+        "ratio": 1.07,
+        "delta_score": 0.04
+      },
+      "Оценка (final)": 8.2,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Потому что он упал вплотную к стене и, пытаясь прыгнуть, я в неё врежусь.\nПотому что карандаш будут пытаться перепрыгнуть все студенты, придумывающие ответ на это\nзадание, мне не хватит места для прыжка.\nПотому что я у себя дома сейчас.\nПотому что карандаш уронили в пространстве, доступ к которому физически ограничен (уронили\nпод стол, под кресло).\nЧтобы через него перепрыгнуть, нужно знать, где находится комната.\nПотому что отец учил не прыгать через карандаш.\nПотому что когда роняют канцелярский предмет, его, как правило, сразу подбирают в основном\nот чувства «чем быстрее подберёшь, тем чище он будет», тк его используют в любом случае\nруками и лежит он где-то на столе. А стол не пол, там должно быть плюс-минус чисто. Поэтому\nесли его уронил не я, то я скорее всего не успею, даже если буду находиться в той самой комнате -\nего подберут.\nПотому что оцепенел от заданного вопроса и не могу двигать ногами.",
+      "Cosine HR": 0.4771,
+      "Cosine AI": 0.7717,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "вплотную",
+              "под стол"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "вплотную к стене"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "потому что",
+              "поэтому"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 0
+      },
+      "Criteria (1..10)": 10.0,
+      "Cosine (1..10 base)": 7.1,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.97,
+      "Length vs AI etalon": {
+        "cand_len": 915,
+        "ai_etalon_len": 258,
+        "ratio": 3.281,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.8,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

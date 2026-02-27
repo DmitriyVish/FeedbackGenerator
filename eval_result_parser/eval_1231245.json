@@ -1,0 +1,360 @@
+{
+  "input": {
+    "candidate_file": "parser_data/1231245.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "1231245.docx",
+      "file_type": "docx",
+      "parsed_at": "2026-02-13T05:25:49.672463",
+      "source_content_len": 5251
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин.\nДо вас в этой компании уже работал один разработчик, который придумал небольшую\nбазу данных для этого магазина и потом неожиданно уволился. Ваша задача провести\nпроверку существующей архитектуры и решить корректна ли она или можно внести\nнекоторые доработки.\nВы обратили внимание на таблицу с информацией о зарегистрировавшихся\nпокупателях (клиентах).\nСчитаете ли вы данный набор и смысл полей корректным? Если нет, то напишите, что по-вашему мнению некорректно и какие изменения внесли бы.\n(в PostgreSQL нет типа number, так что я заменила так, чтобы можно было проверить именно в PostgreSQL). \n    clients (\n    client_id INTEGER PRIMARY KEY, \n    client_name VARCHAR(50) NOT NULL, \n    client_surname VARCHAR(50) NOT NULL, \n    login VARCHAR(30) UNIQUE NOT NULL,\n    city_id INTEGER NOT NULL CHECK(city_id>0),\n    age SMALLINT CHECK(age BETWEEN 18 AND 100),\n    reg_date DATE NOT NULL, \n    FOREIGN KEY(city_id) REFERENCES cities(city_id) \n);\nЕсли бы я создавала БД с самого начала, то добавила бы serial для автоматической генерации уникальных значений, но поскольку в БД могут быть записи, то лучше не ставить SERIAL, так как логика создания айди для клиента может быть более сложной, чем присвоение порядкового номера.\nУменьшила ограничение на длину имени и фамилии.\nМожно установить проверку для возраста, допустим, покупки можно совершать только с 18 лет CHECK(age BETWEEN 18 AND 115), к тому же таким образом не будет отрицательных значений.\nЛучше сделать логин уникальным - (UNIQUE(login)), чтобы пользователи не могли регистрироваться с одинаковыми логинами.\ncity_id – тип данных зависит от того, с какими клиентами работает магазин. Если только из России, то можно ограничится числом 1125, если нет, то INTEGER хватит, чтобы вместить все города в мире.\nК reg_date добавлено NOT NULL, поскольку дата регистрации точно должна быть, если клиент где-то регестрировался. Ее не может не быть. \nВнешний ключ на город указан, но его тип обозначен как число, что предполагает связь с другой таблицей городов. Необходимо явно создать такую связь, если она еще не существует.\nМожно было бы еще включить телефон и электронную почту\n    email VARCHAR(100) UNIQUE, -- дополнительный уникальный email\n    phone_number VARCHAR(20), -- номер телефона клиента\nНо и без них таблица выглядит корректно.",
+      "Cosine HR": 0.7637,
+      "Cosine AI": 0.4925,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "email",
+              "телефон",
+              "номер телефона"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key",
+              "внешний ключ",
+              "foreign key",
+              "unique",
+              "client_id",
+              "city_id",
+              "not null",
+              "ограничение"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "тип данных",
+              "number",
+              "client_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "check"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 7.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.36,
+      "Length vs AI etalon": {
+        "cand_len": 2379,
+        "ai_etalon_len": 986,
+        "ratio": 2.371,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.9,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин.\nДо вас в этой компании уже работал один разработчик, который придумал небольшую\nбазу данных для этого магазина и потом неожиданно уволился. Ваша задача провести\nпроверку существующей архитектуры и решить корректна ли она или можно внести\nнекоторые доработки.\nКак бы вы доработали архитектуру таблицы, что бы обеспечить историческое хранение стоимости\nтовара?\n(в PostgreSQL нет типа number, так что я заменила так, чтобы можно было проверить именно в PostgreSQL)\nПоскольку менять можно только архитектуру таблицы, то: \n   items (\n    item_id INTEGER, -- уникальный идентификатор товара (генерируется автоматически)\n    item_name VARCHAR(255) NOT NULL, -- наименование товара\n    item_cost INTEGER NOT NULL, -- цена товара в копейках\n    valid_from DATE NOT NULL, -- дата начала действия текущей цены\n    valid_until DATE, -- дата окончания действия текущей цены (NULL, если цена актуальна)\n    PRIMARY KEY (item_id, valid_from) -- составной первичный ключ\n);\nТаким образом, изначально строка будет примерно такой: \n{'1', ‘Молоко’, 12099, '2025-04-10', NULL}, если изменить цену, то надо обновить запись до такой и добавить вторую запись:\n{'1', ‘Молоко’, 12099, '2025-04-10', ‘2025-04-19’},\n{'1', ‘Молоко’, 13099, '2025-04-19', NULL}\nЕсли бы я создавала БД с самого начала, то добавила бы serial для автоматической генерации уникальных значений, но поскольку в БД могут быть записи, то лучше не ставить SERIAL, так как логика создания айди для товара может быть более сложной, чем присвоение порядкового номера.\nЦену товара лучше хранить в копейках, так легче проводить операции над ценами. При выводе цены можно будет возвращать ее к стандартному виду. \nПервичный ключ составной, потому что записи с одним товаром могут повторяться, как показано выше.",
+      "Cosine HR": 0.7422,
+      "Cosine AI": 0.4935,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "историческое хранение"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "valid_from",
+              "актуальна"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "первичный ключ",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 6.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.01,
+      "Length vs AI etalon": {
+        "cand_len": 1835,
+        "ai_etalon_len": 656,
+        "ratio": 2.719,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.5,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Требуется проверить запрос на корректность и исправить там ошибки, если они есть.\nСуществует учебная схема HR, содержащая таблицы: employees, departments и locations\nНеобходимо получить все отделы, расположенные в Сеуле в которых все сотрудники, не\nимеющие менеджера, зарабатывают в общей сложности более 100000.\nЗапрос для таблиц, находящихся в schema HR:\nSELECT d.DEPARTMENT_ID,\n       d.DEPARTMENT_NAME,\n       SUM(e.SALARY) AS TOTAL_SALARY\nFROM HR.EMPLOYEES e\nJOIN HR.DEPARTMENTS d ON e.DEPARTMENT_ID = d.DEPARTMENT_ID\nJOIN HR.LOCATIONS l ON d.LOCATION_ID = l.LOCATION_ID\nWHERE e.MANAGER_ID IS NULL\n  AND l.CITY = 'SEOUL'\nGROUP BY d.DEPARTMENT_ID, d.DEPARTMENT_NAME\nHAVING SUM(e.SALARY) > 100000\nORDER BY d.DEPARTMENT_NAME;",
+      "Cosine HR": 0.7648,
+      "Cosine AI": 0.3713,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 6,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 6,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.82,
+      "Length vs AI etalon": {
+        "cand_len": 727,
+        "ai_etalon_len": 811,
+        "ratio": 0.9,
+        "delta_score": -0.15
+      },
+      "Оценка (final)": 5.7,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "В любой комнате есть углы, так что карандаш упал в угол и через него нельзя перепрыгнуть ни в одном из направлений. Если карандаш закатился под высокий предмет, то его тоже нельзя будет перепрыгнуть. \nЕсли комната необычная или есть дополнительные условия, то ответ может быть практически любым.",
+      "Cosine HR": 0.4353,
+      "Cosine AI": 0.8447,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "угол",
+              "в угол",
+              "закатился"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 8.8,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.81,
+      "Length vs AI etalon": {
+        "cand_len": 295,
+        "ai_etalon_len": 258,
+        "ratio": 1.128,
+        "delta_score": 0.08
+      },
+      "Оценка (final)": 6.9,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

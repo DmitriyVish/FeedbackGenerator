@@ -1,0 +1,324 @@
+{
+  "input": {
+    "candidate_file": "parser_data/21.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "21.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:27:41.154944",
+      "source_content_len": 3025
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Ознакомившисьс таблицей,я ввеласледующиекорректировки:\n1. Поскольку с каждым годом возраст меняется, данные будут некорректны, поэтому поле возраста\n(age) меняем на дату рождения (date_birth). Актуальные данные возраста сможем получить на\nосноведатырождения.",
+      "Cosine HR": 0.6468,
+      "Cosine AI": 0.541,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "возраст"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 4.4,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 3.92,
+      "Length vs AI etalon": {
+        "cand_len": 258,
+        "ai_etalon_len": 986,
+        "ratio": 0.283,
+        "delta_score": -1.07
+      },
+      "Оценка (final)": 1.8,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Будем создаватьуникальныйid клиента (client_id) черезprimary key.",
+      "Cosine HR": 0.2194,
+      "Cosine AI": 0.277,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.54,
+      "Length vs AI etalon": {
+        "cand_len": 65,
+        "ai_etalon_len": 656,
+        "ratio": 0.138,
+        "delta_score": -1.29
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "При регистрации обязательно указывать имя и фамилию, поэтому client_name и client_name\nулучшаем, добавив not null. Также можем добавить поле для указания отчества, но на многих\nсайтахдля регистрации данноеполе не обязательно к заполнению.",
+      "Cosine HR": 0.4865,
+      "Cosine AI": 0.2859,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 10
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 238,
+        "ai_etalon_len": 811,
+        "ratio": 0.319,
+        "delta_score": -1.02
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Любой интернет магазин должен иметь информацию, чтобы связываться с клиентом. Для связи\nдобавимномертелефона и почту.\n5. Каждый пользователь создает свой логин при регистрации, поэтому сделаем уникальным. Также\nприрегистрации можем хранить хэш пароля.\n6. При указании города, в базу данных сохраняется id города, можно оставить такой формат. Или\nможем использоватьforeign keyс таблицейгородов.\n7. Работая с интернет магазином, при необходимости, можем ввести бонусную программу, добавив\nполе bonus_balace.\nПрименяя все изменения,получаем следующийвид таблицы:\nclients(\nclient_id primarykey,\nloginvarchar(30) uniquenot null,\npasswordvarchar(255) not null,\nclient_namevarchar (100) notnull,\nclient_surname varchar(100) not null,\nemailvarchar(255)uniquenot null,\nphonevarchar(20),\ncity_idnumber,\ndate_birthdate,\nbonus_balancenumber(10,2)default 0not null,\nreg_date timestamp notnull\n);\n2.Ознакомившись с таблицей и условием меняющейся цены, лучше всего создать две таблицы:\nтаблица товаров и таблица цен. Для финансовой отчётности добавим даты, когда цена товара\nактуальна.Тогда дляработы унасбудет дветаблицы:\nitem(\nitem_idnumber primarykey,\nitem_namevarchar(255)not null,\ndescriptiontext\n);\nitem_prices(\nprice_idnumber primary key,\nitem_idnumber not null,\nprice number(20,2)not null,\nvalid_fromdate notnull,\nvalid_todate\n);\n3.Проверяязапрос на корректность,исправляемследующиемоменты:\n1. Используем join для явного соединения таблиц. По умолчанию join = inner join, он подходит,\nпосколькувозвращает только те строки,которые совпадаютвобеих таблицах поусловию on.\n2. Проверка на значение null. С “manager_id = NULL” на “namager_id is NULL”, основываясь на\nправилах языкаsql.\n3. Условие “зарабатывают более” требует изменить знак в условии,поэтому в sum(salary)>= 100000\nзаменим >= на >. И переместим условие в блок having, поскольку результат агрегатных функций\nдолжнынаходится вhaving.\n4. В запросе в select два поля (departament_id и departament_name), а в поле group by одно.\nНеобходимовgroupbyуказать тежедва поля,что и вselect.\nSELECT\nd.department_id,\nd.department_name,\nSUM (e.salary)as total_salary\nFROMemployees e\nJOINdapartments dON e.department_id =d.department_id\nJOINlocation lON d.location_id =l.location_id\nWHEREe.manager_id ISNULL\nANDl.city =`Seoul`\nGROUP BY\nd.department_id,\nd.department_name\nHAVINGSUM(e.salary) >100000;\n4.Нет возможности перепрыгнуть через карандаш, если его уронили и он упал вплотную к стене или\nжезакатилсяза шкаф.",
+      "Cosine HR": 0.3155,
+      "Cosine AI": 0.7261,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "вплотную"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "вплотную к стене"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "поэтому",
+              "тогда"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 0
+      },
+      "Criteria (1..10)": 10.0,
+      "Cosine (1..10 base)": 6.1,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.27,
+      "Length vs AI etalon": {
+        "cand_len": 2450,
+        "ai_etalon_len": 258,
+        "ratio": 8.611,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.8,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

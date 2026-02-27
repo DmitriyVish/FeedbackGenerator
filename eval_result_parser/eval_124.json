@@ -1,0 +1,362 @@
+{
+  "input": {
+    "candidate_file": "parser_data/124.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "124.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:25:52.321675",
+      "source_content_len": 10070
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Представьте, что вы устроились работать дата-инженером в некоторый\nинтернет магазин. До вас в этой компании уже работал один разработчик,\nкоторый придумал небольшую базу данных для этого магазина и потом неожиданно\nуволился. Ваша задача провести проверку существующей архитектуры и решить\nкорректна ли она или можно внести некоторые доработки. Вы обратили внимание\nна таблицу с информацией о зарегистрировавшихся покупателях (клиентах).\nТаблица имеет следующую схему:\nCREATE TABLE clients (\nclient_id NUMBER, -- уникальный id клиента\nclient_name VARCHAR(255), -- имя клиента\nclient_surname VARCHAR(255), -- фамилия клиента\nlogin VARCHAR(30), -- логин, который придумал клиент\ncity_id NUMBER, -- id города\nage NUMBER, -- возраст клиента\nreg_date DATE -- дата регистрации на сайте\n);\nНа мой взгляд, не совсем правильно подобраны типы данных для столбцов:\nclient_id — все зависит от того, насколько большая база данных, как ее используют, в\nкакой СУБД она находится и планируется ли (однажды) миграция с одной СУБД в другую\nИз-за того, что у нас нет тех полей, которые могли бы использоваться в качестве\nестественного первичного ключа (например, поля email / phone_num), будем\nиспользовать искусственный первичный ключ\nПредставим, что у нас PostgreSQL. Обычный id serial primary key — все еще\nрешение, но тут могут возникнуть проблемы с безопасностью данных (но не только лишь\nс ней). Из-за последовательной нумерации могут быть различные утечки информации, в\nтом числе информации довольно коммерчески чувствительной + это может дать\nпреимущественно злоумышленникам, которые могут перебирать айди. Например, если\nидентификатор легко доступен в API / URL. Условно, легко будет найти профиль\nпокупателя с id 1. И если он есть, значит скорее всего будет и 2, и 3, и так далее\nЕсли интернет-магазин камерный, мощность используемой техники ограничена + важна\nскорость взаимодействия с БД, а перехода с Postgres не планируется — я бы\nиспользовал bigserial. Есть запас под рост БД, и в случае, когда значения id перерастет\nдиапазон обычного int, нам не придется ничего менять на продакшне, когда БД уже\nбудет под нагрузкой. Если же магазин набирает обороты, бизнес растет, важна\nбезопасность данных, а в планах есть серьезное масштабирование или перенос БД в\nдругую СУБД — я бы выбрал uuid — id default gen_random_uuid() primary key. Здесь\nважно понимать контекст.\nclient_name — varchar(20). Ограничение в 20 символов для имени более чем\nдостаточно, как кажется\nclient_surname — varchar(20). То же самое, что и с именами\nlogin — varchar(20). Важно уточнить — мы не можем позволить себе дублирование\nлогинов. Поэтому нужно будет либо добавить constraint unique_login unique (login),\nлибо на этапе создания БД указать, что login должен быть уникальным, и что нельзя\nпринимать дубликаты. С учетом того, что ДЕ в интернет магазине только лишь “придумал”\nБД, скорее всего, будем писать create table :)\ncity_id — здесь можно обойтись int. Вряд ли уникальных значений будет больше, чем\nпозволит integer. Большинство реальных случаев, особенно если система работает на\nуровне страны или региона, не потребуют значительного количества уникальных городов.\nДаже если расширять географию до нескольких стран, int будет достаточно\nage — int. Вряд ли потребуется дробное значение возраста\nreg_date — date. Но стоит понимать, что такой тип подходит, если важны только даты\nрегистрации, без учета времени. Если же есть шанс, что потребуется анализ времени\nрегистрации, то стоит подумать над тем, чтобы сменить тип на timestamp. 4 байта vs 8 —\nесть повод поразмышлять.\nCREATE TABLE clients (\nclient_id UUID DEFAULT gen_random_uuid() PRIMARY KEY, -- уникальный id\nклиента\nclient_name VARCHAR(20), -- имя клиента (до 20 символов)\nclient_surname VARCHAR(20), -- фамилия клиента (до 20 символов)\nlogin VARCHAR(20) UNIQUE, -- логин клиента с ограничением по уникальности\ncity_id INT, -- идентификатор города\nage INT, -- возраст клиента\nreg_date DATE -- дата регистрации\n);",
+      "Cosine HR": 0.7637,
+      "Cosine AI": 0.4925,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "email",
+              "timestamp",
+              "default"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "первичный ключ",
+              "primary key",
+              "unique",
+              "client_id",
+              "city_id",
+              "constraint",
+              "ограничение"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "int",
+              "number",
+              "client_id",
+              "возраст"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.82,
+      "Length vs AI etalon": {
+        "cand_len": 3940,
+        "ai_etalon_len": 986,
+        "ratio": 3.907,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.6,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый\nинтернет магазин. До вас в этой компании уже работал один разработчик,\nкоторый придумал небольшую базу данных для этого магазина и потом неожиданно\nуволился. Ваша задача провести проверку существующей архитектуры и решить\nкорректна ли она, или можно внести некоторые доработки. Вы обратили внимание\nна таблицу с информацией о товарах магазина. Таблица имеет следующую схему:\n... items (\nitem_id number, -- уникальный id товара\nitem_name varchar(255), -- наименование товара\nitem_cost number -- стоимость товара\n);\nГлядя на эту таблицу вы вспоминаете, что мы живём в рыночной экономике и цена,\nесли не каждый день, то каждый месяц может меняться. К примеру, сезонные\nповышения цен или наоборот скидки (перед началом учебного года или новым\nгодом). Так же вы знаете что у магазина есть отдел финансовой отчётности, в\nкотором сотрудникам нужно строить различные отчёты (о доходах, например) за\nразные промежутки времени, в том числе и за прошлые месяцы, и даже прошлые\nгода. Как бы вы доработали архитектуру таблицы, чтобы обеспечить\nисторическое хранение стоимости товара?\nДля решения задачи можно сделать дополнительную таблицу, которая будет хранить\nисторию цен товаров. Здесь снова необходимо задуматься, что использовать в качестве\nайдишников для товаров — int vs bigint. Если интернет магазин — не маркетплейс\nили агрегатор, а сторонний магазин со своими товарами, количество которых определено,\nто можно использовать int, существенно повышая общую производительность и\nэффективность запросов к БД. Но если количество товаров не определено, и есть шанс,\nчто их общее количество превысит допустимый диапазон int, то тогда лучше сразу\nиспользовать bigint. Представим, что это маленький интернет магазин, которые продает\nтовары собственного производства. Поэтому, выберу int. В качестве айди для истории\nцен я в том числе выберу int, поскольку предполагаю, что фиксировать историю цен\nбудут вручную и не чаще, чем раз в месяц. В ином случае, стоит выбрать bigint — цена\nне слишком велика, зато не придется лишний раз задумываться о масштабируемости\n-- таблица для хранения информации непосредственно о товарах\nCREATE TABLE items (\nitem_id SERIAL PRIMARY KEY, -- уникальный id товара\nitem_name VARCHAR(255) -- наименование товара\n);\n-- таблица для хранения истории изменений стоимости\nCREATE TABLE item_price_history (\nprice_id SERIAL PRIMARY KEY, -- уникальный id записи о цене\nitem_id INT, -- ID товара\nitem_cost NUMERIC(10, 2), -- стоимость товара\nstart_date DATE, -- дата начала действия цены\nend_date DATE, -- дата окончания действия цены (NULL для текущей стоимости)\nFOREIGN KEY (item_id) REFERENCES items(item_id) -- связь с таблицей items\n);\n-- записываем новую цену\nINSERT INTO item_price_history (item_id, item_cost, start_date, end_date)\nVALUES (1001, 500, TO_DATE('2024-05-15', 'YYYY-MM-DD'), NULL);\n-- обновляем старую запись\nUPDATE item_price_history\nSET end_date = TO_DATE('2024-09-22', 'YYYY-MM-DD')\nWHERE item_id = 1001 AND end_date IS NULL;\n-- добавляем новую запись\nINSERT INTO item_price_history (item_id, item_cost, start_date, end_date)\nVALUES (1001, 450, TO_DATE('2024-09-22', 'YYYY-MM-DD'), NULL);\nТеперь можно будет проследить историю изменения цен, строить отчеты. Когда данных\nстанет слишком много, их можно будет разбивать на отдельные БД. С учетом любви к\nотчетам за прошлые года — удалять данные не вариант. Их можно архивировать\nCREATE TABLE archived_price_history (\nprice_id SERIAL PRIMARY KEY,\nitem_id INT,\nitem_cost NUMERIC(10, 2),\nstart_date DATE,\nend_date DATE,\n);\nINSERT INTO archived_price_history\nSELECT * FROM item_price_history WHERE start_date < '2024-01-01';\nDELETE FROM item_price_history WHERE start_date < '2024-01-01';\nНу, и чтобы избежать дубликатов, можем добавить constraint unique_item_data unique\n(item_id, start_date), чтобы избежать ошибок при случайной вставке одинаковых\nзаписей",
+      "Cosine HR": 0.7422,
+      "Cosine AI": 0.4935,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "историческое хранение",
+              "скидки",
+              "сезонные"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "start_date",
+              "end_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "foreign key",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 6.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.01,
+      "Length vs AI etalon": {
+        "cand_len": 3900,
+        "ai_etalon_len": 656,
+        "ratio": 5.729,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.5,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Требуется проверить запрос на корректность и исправить там ошибки, если они\nесть. Существует учебная схема HR, содержащая таблицы: employees, departments\nи locations. Необходимо получить все отделы, расположенные в Сеуле в которых\nвсе сотрудники, не имеющие менеджера, зарабатывают в общей сложности более\n100000 у.е. Для решения задачи был написан следующий запрос:\nSELECT DEPARTMENT_ID,\nDEPARTMENT_NAME,\nSUM(SALARY) TOTAL_SALARY\nFROM EMPLOYEE E,\nDEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID\nAND MANAGER_ID = NULL\nAND LOCATION_ID = (\nSELECT LOCATION_ID\nFROM LOCATIONS\nWHERE CITY = 'SEOUL'\n)\nAND SUM(SALARY) >= 100000\nGROUP BY DEPARTMENT_NAME\nНеадекватно присоединяются таблицы; нет необходимости в where прописывать\ne.department_id = d.department_id, это нужно было делать в джойне; для проверки\nзначения на NULL надо использовать оператор is null; нет необходимости делать\nподзапрос, потому что мы джойним табличку с локациями по ключам; в where нельзя\nпрописывать агрегатные функции; в group by пропущена колонка department_name.\nИсправленный запрос ↓\nSELECT D.DEPARTMENT_ID,\nD.DEPARTMENT_NAME,\nSUM(E.SALARY) AS TOTAL_SALARY\nFROM EMPLOYEES E\nJOIN DEPARTMENTS D ON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nJOIN LOCATIONS L ON D.LOCATION_ID = L.LOCATION_ID\nWHERE E.MANAGER_ID IS NULL\nAND L.CITY = 'SEOUL'\nGROUP BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING SUM(E.SALARY) >= 100000;",
+      "Cosine HR": 0.7761,
+      "Cosine AI": 0.4024,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 6,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employee",
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более",
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 6,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.2,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.96,
+      "Length vs AI etalon": {
+        "cand_len": 1383,
+        "ai_etalon_len": 811,
+        "ratio": 1.68,
+        "delta_score": 0.43
+      },
+      "Оценка (final)": 6.4,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "В некоторой комнате на пол уронили карандаш. Объясните, почему вы не можете\nчерез него перепрыгнуть?\nЕсли мы уделяем внимание семантическому наполнению каждого слова в формулировке\nвопроса, то ключевое значение здесь будет иметь выражение “не можете” — если мы\nреально не можем, значит есть какое-то физическое ограничение, которое мы не можем\nпреодолеть. Например, карандаш в углу / у стены / под объемным объектом (и чтобы\nперепрыгнуть через карандаш, нужно перепрыгивать через этот самый объект) / в воде /\nдалеко от субъекта, который должен этот карандаш перепрыгнуть.\nС другой стороны, мы можем сказать, что перепрыгивать его нет никакого смысла,\nпоскольку мы можем его перешагнуть. Не можем через него перепрыгнуть, потому что эта\nмысль абсурдна настолько, что попросту не появляется в голове. Оттого мы через него не\nпрыгаем.",
+      "Cosine HR": 0.4589,
+      "Cosine AI": 0.7865,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": true,
+            "matched_keywords": [
+              "перешагнуть"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "потому что"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 7.75,
+      "Cosine (1..10 base)": 7.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.57,
+      "Length vs AI etalon": {
+        "cand_len": 832,
+        "ai_etalon_len": 258,
+        "ratio": 2.993,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.1,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "input": {
+    "candidate_file": "parser_data/14223837.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "14223837.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:26:45.251890",
+      "source_content_len": 4029
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Поле login должно быть уникальным, чтобы избежать проблем с\nдублированием и аунтификацией",
+      "Cosine HR": 0.4177,
+      "Cosine AI": 0.4016,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Типы данных",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 89,
+        "ai_etalon_len": 986,
+        "ratio": 0.117,
+        "delta_score": -1.32
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Добавить внешний ключ, ссылающийся на таблицу городов.",
+      "Cosine HR": 0.3488,
+      "Cosine AI": 0.1651,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "внешний ключ"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 4
+      },
+      "Criteria (1..10)": 2.8,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.54,
+      "Length vs AI etalon": {
+        "cand_len": 54,
+        "ai_etalon_len": 656,
+        "ratio": 0.122,
+        "delta_score": -1.32
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Поле age, использовал бы дату рождения, а не возраст. Позволит создавать\nвариативные и более сложные запросы с возрастом.",
+      "Cosine HR": 0.3203,
+      "Cosine AI": 0.1432,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 9
+      },
+      "Criteria (1..10)": 1.9,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.27,
+      "Length vs AI etalon": {
+        "cand_len": 121,
+        "ai_etalon_len": 811,
+        "ratio": 0.18,
+        "delta_score": -1.23
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Добавить поле для отслеживания активности клиентов.\n5. Добавил бы в поле reg_date еще и время регистрации.\nПредставьте, что вы устроились работать Дата-инженером в некоторый интернет\nмагазин. До вас в этой компании уже работал один разработчик, который\nпридумал небольшую базу данных для этого магазина и потом неожиданно\nуволился. Ваша задача провести проверку существующей архитектуры и решить\nкорректна ли она илиможно внести некоторые доработки. Вы обратили внимание\nна таблицу с информацией о товарах магазина. Таблица имеет следующую схему:\nitems ( ); item_id number, --уникальный id товара item_name varchar(255), --\nнаименование товара item_cost number –стоимость товара Глядя на эту таблицу вы\nвспоминаете, что мы живём в рыночной экономике и цена, если не каждый день,\nто каждый месяц может меняться. К примеру, сезонные повышения цен или\nнаоборот скидки (перед началом учебного года или новым годом). Так же вы\nзнаете что у магазина есть отдел финансовой отчётности, в котором сотрудникам\nнужно строить различные отчёты (о доходах например) за разные промежутки\nвремени, в том числе и за прошлые месяцы и даже прошлые года. Как бы вы\nдоработали архитектуру таблицы, что бы обеспечить историческое хранение\nстоимости товара?\nЧтобы обеспечить историческое хранение стоимости товара - необходимо\nсоздать новую таблицу, которая будет хранить информацию о ценах, их\nизменениях и временном диапазоне их действия.\nitem_prices ( price_id number PRIMARY KEY, -- уникальный идентификатор записи о\nцене\nitem_id number, -- ссылка на товар\nitem_cost number, -- стоимость товара\nstart_date date, -- дата начала действия цены\nend_date date, -- дата окончания действия цены\nFOREIGN KEY (item_id) REFERENCES items(item_id) -- внешний ключ на таблицу\nтоваров );\nТребуется проверить запрос на корректность и исправить там ошибки, если они\nесть. Существует учебная схема HR, содержащая таблицы: employees,\ndepartments и locations Необходимо получить все отделы0, расположенные в\nСеуле в которых все сотрудники, не имеющие менеджера, зарабатывают в общей\nсложности более 100000. Для решения задачи был написан следующий запрос:\nSELECT DEPARTMENT_ID, DEPARTMENT_NAME, SUM(SALARY) TOTAL_SALARY FROM\nEMPLOYEE E, DEPARTMENTS D WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND\nMANAGER_ID = NULL AND LOCATION_ID = (SELECT LOCATION_ID FROM LOCATIONS\nWHERE CITY = 'SEOUL') AND SUM(SALARY) >= 100000 GROUP BY DEPARTMENT_NAME\nSELECT\nD.DEPARTMENT_ID, D.DEPARTMENT_NAME, SUM(E.SALARY) AS TOTAL_SALARY\nFROM\nEMPLOYEES E\nJOIN\nDEPARTMENTS D\nON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nWHERE\nE.MANAGER_ID IS NULL\nAND D.LOCATION_ID = (SELECT LOCATION_ID FROM LOCATIONS WHERE CITY =\n'SEOUL')\nGROUP BY\nD.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING\nSUM(E.SALARY) > 100000;\n4. карандаш упал в угол комнаты.",
+      "Cosine HR": 0.3454,
+      "Cosine AI": 0.7703,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "угол",
+              "в угол"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 7.1,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.62,
+      "Length vs AI etalon": {
+        "cand_len": 2758,
+        "ai_etalon_len": 258,
+        "ratio": 9.681,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.1,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

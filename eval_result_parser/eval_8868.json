@@ -1,0 +1,357 @@
+{
+  "input": {
+    "candidate_file": "parser_data/8868.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "8868.txt",
+      "file_type": "txt",
+      "parsed_at": "2026-02-13T05:34:09.383311",
+      "source_content_len": 7252
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин.\nДо вас в этой компании уже работал один разработчик, который придумал небольшую\nбазу данных для этого магазина и потом неожиданно уволился. Ваша задача провести\nпроверку существующей архитектуры и решить корректна ли она илиможно внести\nнекоторые доработки.\nВы обратили внимание на таблицу с информацией о зарегистрировавшихся\nпокупателях (клиентах).\nТаблица имеет следующую схему:\nclients (\nclient_id number, --уникальный id клиента\nclient_name varchar(255), --имя клиента\nclient_surname varchar(255), --фамилия клиента\nlogin varchar(30), --логин, который придумал клиент\ncity_id number, --id города, который указал клиент (в интерфейсе\nвыбирается название города, а в таблицу сохраняется id)\nage number, --возраст клиента\nreg_date date –дата регистрации на сайте\n);\nСчитаете ли вы данный набор и смысл полей корректным? Если нет, то напишите что повашему\nмнению некорректно и какие изменения внесли бы\nОТВЕТ.\nТехнически можно работать и с такой таблицей. \nНо если есть возможность, то можно модифицировать\nа) добавить:\nclient_middlename varchar(255), --отчество клиента (более точная идентификация, но необязательное к заполнению, т.к. есть люди без отчества)\nemail varchar(255), --электронная почта клиента (но есть вероятность, что эти данные храняться в отдельной таблице типа clients_contact)\nphone varchar(12) --телефон клиента (но есть вероятность, что эти данные храняться в отдельной таблице типа clients_contact)\nб) заменить:\nbirth_date date, --дата рождения клиента (если использовать такое поле вместо поля age - возраст можно вычислить более точно, а к его дате рождения, к примеру, приурочить какие-нибудь бонусы в магазине)\nв) изменить\nreg_date datetime –-дата регистрации на сайте (добавив время регистрации, можно будет воспользоваться временной аналитикой регистрации новых пользователей)\n_______________________________________________________________________________________________________________________________________________________________________________________________________________",
+      "Cosine HR": 0.7631,
+      "Cosine AI": 0.4923,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "дата рождения",
+              "email",
+              "телефон",
+              "время регистрации",
+              "phone",
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "client_id",
+              "city_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "number",
+              "заменить",
+              "client_id",
+              "birth_date",
+              "возраст",
+              "дата рождения",
+              "изменить"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 7.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.82,
+      "Length vs AI etalon": {
+        "cand_len": 2100,
+        "ai_etalon_len": 986,
+        "ratio": 2.096,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.3,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин.\nДо вас в этой компании уже работал один разработчик, который придумал небольшую\nбазу данных для этого магазина и потом неожиданно уволился. Ваша задача провести\nпроверку существующей архитектуры и решить корректна ли она илиможно внести\nнекоторые доработки.\nВы обратили внимание на таблицу с информацией о товарах магазина.\nТаблица имеет следующую схему:\nitems (\n);\nitem_id number, --уникальный id товара\nitem_name varchar(255), --наименование товара\nitem_cost number –стоимость товара\nГлядя на эту таблицу вы вспоминаете, что мы живём в рыночной экономике и цена, если не каждый\nдень, то каждый месяц может меняться. К примеру, сезонные повышения цен или наоборот скидки\n(перед началом учебного года или новым годом). Так же вы знаете что у магазина есть отдел\nфинансовой отчётности, в котором сотрудникам нужно строить различныотчёты (о доходах\nнапример) за разные промежутки времени, в том числе и за прошлые месяцы и даже прошлые года.\nКак бы вы доработали архитектуру таблицы, что бы обеспечить историческое хранениестоимости\nтовара?\nОТВЕТ.\nОбычно в таких случаях хватает добавления двух полей:\ndate_begin date или datetime, --дата начала действия цены. тип datetime нужен, если нужна еще часовая аналитика, т.е. стоимость может менятся несколько раз в день или в разное время. иначе достаточно типа date\ndate_end date или datetime --автоматически заполняемое поле при вставке новой строки новой стоимости конкретного товара.\nТакже если изменение стоимости товара имеет какие-то признаки типа акция, то возможно добавление поля: \npromo bit --значение 1 - это акционная стоимость, иначе 0 - простое изменение цены\nЕсли признаки изменения носят более обширный характер, но могут иметь систематизированный вид, то можно вместо promo ввести\nstock_id number --id справочника причины изменения цены, сами расшифровки хранятся в отдельной таблице\nНо скорее всего я бы разделил на две таблицы. \nПервая это просто таблица товаров из двух столбцов\nitems (\nitem_id number, \nitem_name varchar(255), \n);\nВторая - это таблица исторической стоимости товаров\ncost_items (\nitem_id number, \nitem_cost number, \ndate_begin date,  \ndate_end date  \n);\nстолбцы promo или stock_id - не обязательны в минимальном наборе\n_______________________________________________________________________________________________________________________________________________________________________________________________________________",
+      "Cosine HR": 0.7405,
+      "Cosine AI": 0.4942,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "историческое хранение",
+              "изменение цен",
+              "скидки",
+              "сезонные",
+              "аналитика"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 6.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 5.93,
+      "Length vs AI etalon": {
+        "cand_len": 2492,
+        "ai_etalon_len": 656,
+        "ratio": 3.676,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 5.0,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Требуется проверить запрос на корректность и исправить там ошибки, если они есть.\nСуществует учебная схема HR, содержащая таблицы: employees, departments и locations\nНеобходимо получить все отделы0, расположенные в Сеуле в которых все сотрудники, не\nимеющие менеджера, зарабатывают в общей сложности более 100000.\nДля решения задачи был написан следующий запрос:\nSELECT DEPARTMENT_ID,\n DEPARTMENT_NAME,\n SUM(SALARY) TOTAL_SALARY\nFROM EMPLOYEE E,\n DEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID\n AND MANAGER_ID = NULL\n AND LOCATION_ID = (SELECT LOCATION_ID\n FROM LOCATIONS\n WHERE CITY = 'SEOUL')\n AND SUM(SALARY) >= 100000\nGROUP BY DEPARTMENT_NAME\nОТВЕТ.\nа) Если требуется только поправить ошибки запроса, тогда ответ:\nSELECT D.DEPARTMENT_ID, /* необходимо указание из какой таблицы столбец DEPARTMENT_ID */\n DEPARTMENT_NAME,\n SUM(SALARY) as TOTAL_SALARY\nFROM EMPLOYEES E, /* в начальном условии объявлена таблица employees, т.е. в конце названия есть буква \"s\" */\n DEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID\n AND MANAGER_ID is NULL /* независимо от значения параметра SET ANSI_NULLS, такое условие всегда отрабатывает одинаково в отличие от условия \"= NULL\" */\n AND LOCATION_ID = (SELECT LOCATION_ID\n FROM LOCATIONS\n WHERE CITY = 'SEOUL')\nGROUP BY D.DEPARTMENT_ID, DEPARTMENT_NAME /* не хватает группировки по D.DEPARTMENT_ID */\nHAVING SUM(SALARY) > 100000 /* по-моему мнению, когда в задаче написано \"более\", то это знак \">\" */\nб) Если придираться к тому, что в задаче написано \"Необходимо получить все отделы, расположенные в Сеуле в которых все сотрудники, не\nимеющие менеджера, зарабатывают в общей сложности более 100000\", то нам достаточно только названия отдела и ответ:\nSELECT DEPARTMENT_NAME\nFROM EMPLOYEES E,\n DEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID\n AND MANAGER_ID is NULL\n AND LOCATION_ID = (SELECT LOCATION_ID\n FROM LOCATIONS\n WHERE CITY = 'SEOUL')\nGROUP BY DEPARTMENT_NAME\nHAVING SUM(SALARY) > 100000\n_______________________________________________________________________________________________________________________________________________________________________________________________________________",
+      "Cosine HR": 0.7754,
+      "Cosine AI": 0.4065,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 5,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employee",
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              "более",
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 5,
+        "failed_count": 5
+      },
+      "Criteria (1..10)": 5.5,
+      "Cosine (1..10 base)": 7.2,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 6.69,
+      "Length vs AI etalon": {
+        "cand_len": 2154,
+        "ai_etalon_len": 811,
+        "ratio": 2.597,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 6.2,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "В некоторой комнате на пол уронили карандаш. Объясните почему вы не можете через\nнего перепрыгнуть?\nОТВЕТ.\nа) самое простое объяснение - потому что я не нахожусь в той комнате, где находится карандаш. Т.к. обычно слово некоторый/некоторой означает, что данное понятие точно не определено.\nб) а так можно изобрести любые другие ответы - \"потому что я сплю\", \"потому что я не умею/нет сил прыгать\", \"потому что карандаш закатился под плинтус\" и т.д. и т.п.",
+      "Cosine HR": 0.4377,
+      "Cosine AI": 0.7885,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "закатился"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "потому что"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 7.75,
+      "Cosine (1..10 base)": 7.5,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.57,
+      "Length vs AI etalon": {
+        "cand_len": 454,
+        "ai_etalon_len": 258,
+        "ratio": 1.681,
+        "delta_score": 0.43
+      },
+      "Оценка (final)": 7.0,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    }
+  ]
+}

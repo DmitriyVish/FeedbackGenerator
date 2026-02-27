@@ -1,0 +1,364 @@
+{
+  "input": {
+    "candidate_file": "parser_data/23.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "23.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:27:59.115840",
+      "source_content_len": 3939
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [
+    "Вопрос 4: у кандидата нет ответа или пусто."
+  ],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "clients (\nclient_id bigint generated always as\nidentity primary key,--id\nclient_name varchar(255) not null, --имя\nclient_surname varchar(255) not null,\n--фамилия\nlogin varchar(30) not null unique,\n--уникальный логин\nbirth_date date, --дата рождения\ncity_id bigint references\ncities(city_id),--ссылка на таблицу с городами\nreg_date date not null,--дата регистрации\nаккаунта\ncreated_at timestamp not null,--дата\nсоздания записи\nis_active boolean not null default\ntrue,--статус записи\n);\nВ результате анализа исходной таблицы я\nпереработал ее структуру следующим образом:\n1) Поле client_id реализовано как\nавтоинкрементный суррогатный первичный ключ.\nКонечно, ключ может формироваться на каких-то\nпредыдущих этапах, но допустим, что как только\nпользователь создает свой аккаунт на сайте, то\nсоздается запись в этой таблице.\n2) Для имени и фамилии была добавлена\nобязательность заполнения.\n3) Поле логин сделано обязательным и\nуникальным. Очевидно, что логин должен быть\nуникальным\n4) Поле age заменено на дату рождения. Так как\nхранить атрибут, который должен каждый год\nменяться - не очень практично. Гораздо удобнее\nбрать это значение для будущих расчетов.\n5) city_id оформлено как внешний ключ для\nссылочной целостности данных.\n6) Сохранено поле reg_date, но также добавлено\nтехническое поле created_at, отражающее время\nсоздания самой записи. Разделение этих дат\nможет быть важно для контроля качества данных,\nзагрузок и миграций, даже если на практике они\nчасто совпадают.\n7) Добавлено поле is_active, показывающее\nстатус аккаунта. Так как статус аккаунта может\nпоменяться, но удалять саму строчку нет\nнеобходимости, ведь она может в дальнейшем\nпонадобиться для бизнес-аналитики.",
+      "Cosine HR": 0.4947,
+      "Cosine AI": 0.6402,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "дата рождения",
+              "is_active",
+              "статус аккаунта",
+              "статус",
+              "timestamp",
+              "default",
+              "birth_date"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "первичный ключ",
+              "primary key",
+              "внешний ключ",
+              "unique",
+              "client_id",
+              "city_id",
+              "not null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "bigint",
+              "client_id",
+              "birth_date",
+              "дата рождения",
+              "хранить"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 2
+      },
+      "Criteria (1..10)": 6.4,
+      "Cosine (1..10 base)": 4.2,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 4.86,
+      "Length vs AI etalon": {
+        "cand_len": 1681,
+        "ai_etalon_len": 986,
+        "ratio": 1.684,
+        "delta_score": 0.43
+      },
+      "Оценка (final)": 5.3,
+      "Комментарий": "Частичное соответствие: основные идеи верны, но много неточностей или пропущены ключевые моменты."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Данное задание видится мне как классическое\nзадание на знание SCD. Проблема данной системы в\nтом, что цена товара хранится в одном поле\nitem_cost. Однако, это не очень практично, так как\nцена товара меняется во времени, при обновлении\nтеряется история, следовательно, невозможно\nпостроить отчет за прошлые периоды. Таким образом,\nРеализация SCD Type 2 возможна в одной таблице с\nпомощью полей valid_from и valid_to(особенно если\nу нас MPP архитектура по тип GP_, но более\nкорректным мне кажется вынесение цены в отельную\nтаблицу, так как стоимость - это временный\nатрибут, который изменяется чаще, чем основные\nхарактеристики товара. Такое разделение улучшает\nнормализацию, масштабируемость и аналитическую\nпригодность данных.\nitems (\nitem_id bigint primary key,-- уникальный\nидентификатор товара\nitem_name varchar(255) not null-- название\nтовара\n);\nitem_prices (\nitem_price_id bigint primary key,-- уникальный\nидентификатор записи цены\nitem_id bigint not null references\nitems(item_id), -- связь с товаром\nitem_cost numeric not null,-- стоимость товара\nvalid_from date not null,-- дата начала\nдействия цены\nvalid_to date not null default '2999-12-31',--\nдата окончания действия цены\nis_current boolean not null default true --\nфлаг актуальной цены\n);",
+      "Cosine HR": 0.8272,
+      "Cosine AI": 0.6358,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "теряется история"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": true,
+            "matched_keywords": [
+              "scd",
+              "item_prices",
+              "valid_from",
+              "valid_to"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": true,
+            "matched_keywords": [
+              "item_name"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 8.4,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 8.34,
+      "Length vs AI etalon": {
+        "cand_len": 1251,
+        "ai_etalon_len": 656,
+        "ratio": 1.867,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 8.8,
+      "Комментарий": "Ответ полностью соответствует эталону: точная аргументация, корректные термины, логичная структура."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "SELECT\nD.DEPARTMENT_ID,\nD.DEPARTMENT_NAME,\nSUM(E.SALARY) AS TOTAL_SALARY\nFROM DEPARTMENTS AS D\nJOIN EMPLOYEES AS E ON D.DEPARTMENT_ID =\nE.DEPARTMENT_ID\nWHERE D.LOCATION_ID IN (SELECT LOCATION_ID\nFROM LOCATIONS\nWHERE CITY = 'SEOUL')\nAND E.MANAGER_ID IS NULL\nGROUP BY D.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING SUM(E.SALARY) >= 100000;\nОбъяснение:\n1) В селекте нужно явно указывать из какой мы\nтаблицы берем значение, так как DEPARTMENT_ID\nесть в двух таблицах сразу! И лучше явно уже\nукажем для DEPARTMENT_NAME и SALARY.\n2) Для объединения двух таблиц необходимо\nпользоваться ключевым словом JOIN.\n3) После объединения предлагается сразу\nпрофильтровать по городу и работникам у\nкоторых менеджера нет.\n4) Проверка на NULL делается с помощью\nключевого слова IS.\n5) В нашем селекте мы ищем DEPARTMENT_ID,\nDEPARTMENT_NAME. Значит сортировать нужно по\nдвум сразу.\n6) Запрос для проверки зарплаты необходимо\nделать используя HAVING так как мы фильтруем\nрезультат после группировки.",
+      "Cosine HR": 0.734,
+      "Cosine AI": 0.7792,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 7,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": true,
+            "matched_keywords": [
+              "join"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": true,
+            "matched_keywords": [
+              "employees"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": true,
+            "matched_keywords": [
+              "is null",
+              "manager_id is null"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": true,
+            "matched_keywords": [
+              "in"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": true,
+            "matched_keywords": [
+              "having",
+              "sum"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": true,
+            "matched_keywords": [
+              ">="
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "GROUP BY",
+            "matched": true,
+            "matched_keywords": [
+              "group by",
+              "department_name"
+            ],
+            "inverted": false,
+            "passed": true
+          }
+        ],
+        "passed_count": 7,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 7.3,
+      "Cosine (1..10 base)": 7.3,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.3,
+      "Length vs AI etalon": {
+        "cand_len": 973,
+        "ai_etalon_len": 811,
+        "ratio": 1.193,
+        "delta_score": 0.12
+      },
+      "Оценка (final)": 6.4,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "",
+      "Cosine HR": null,
+      "Cosine AI": null,
+      "Эталон выбран": null,
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 1,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 1,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 3.25,
+      "Cosine (1..10 base)": null,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": null,
+      "Length vs AI etalon": {
+        "cand_len": 0,
+        "ai_etalon_len": 0,
+        "ratio": null,
+        "delta_score": 0.0
+      },
+      "Оценка (final)": null,
+      "Комментарий": "Нет данных для оценки (нет эталона и/или ответа кандидата)."
+    }
+  ]
+}

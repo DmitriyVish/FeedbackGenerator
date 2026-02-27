@@ -1,0 +1,338 @@
+{
+  "input": {
+    "candidate_file": "parser_data/8763.json",
+    "etalon_hr_file": "etalon_responses/etalon_hr.json",
+    "etalon_ai_file": "etalon_responses/etalon_ai.json",
+    "candidate_meta": {
+      "candidate_format": "dict_with_tasks",
+      "filename": "8763.pdf",
+      "file_type": "pdf",
+      "parsed_at": "2026-02-13T05:34:00.882159",
+      "source_content_len": 9848
+    }
+  },
+  "scoring": {
+    "cosine_mapping": {
+      "type": "linear_clip_cosine_to_1_10",
+      "cosine_lo": 0.45,
+      "cosine_hi": 0.9
+    },
+    "blend": {
+      "formula": "final_blend = 0.7*cosine_1_10 + 0.3*criteria_1_10 (if criteria exists else cosine_1_10)",
+      "w_cosine": 0.7,
+      "w_criteria": 0.3
+    },
+    "length_adjustment": {
+      "target_min_ratio": 1.0,
+      "max_penalty": 1.5,
+      "max_bonus": 0.5,
+      "smoothing": 30
+    },
+    "final_policy": "blend -> length_adjust -> penalties_only(uncertainty, no_concreteness)"
+  },
+  "warnings": [],
+  "results": [
+    {
+      "Номер вопроса": "1",
+      "Ответ кандидата": "Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин. До\nвас в этой компании уже работал один разработчик, который придумал небольшую базу данных\nдля этого магазина и потом неожиданно уволился. Ваша задача провести проверку существующей\nархитектуры и решить корректна ли она илиможно внести некоторые доработки. Вы обратили\nвнимание на таблицу с информацией о зарегистрировавшихся покупателях (клиентах). Таблица\nимеет следующую схему:\nclients (\nclient_id number, --уникальный id клиента\nclient_name varchar(255), --имя клиента\nclient_surname varchar(255), --фамилия клиента\nlogin varchar(30), --логин, который придумал клиент\ncity_id number, --id города, который указал клиент (в интерфейсе выбирается название города, а в\nтаблицу сохраняется id)\nage number, --возраст клиента\nreg_date date –дата регистрации на сайте );\nСчитаете ли вы данный набор и смысл полей корректным? Если нет, то напишите что по вашему\nмнению некорректно и какие изменения внесли бы.\nОТВЕТ\nДанный набор полей в таблице clients не является корректным, так как таблица денормализована.\nВ текущем виде она не соответствует требованиям нормализации, что может привести к\nдублированию данных и затруднениям при обновлении информации. Для улучшения архитектуры\nи обеспечения структурированного хранения данных, я бы предложил привести схему к третьей\nнормальной форме (3NF), что является стандартом для построения корпоративного хранилища\nданных.\nПример:\n1. Таблица клиентов (clients)\nХранит только информацию, относящуюся напрямую к клиенту, и не содержит дублирующих\nданных.\nCREATE TABLE clients (\nclient_id NUMBER PRIMARY KEY, -- Уникальный ID клиента\nlogin VARCHAR(100) UNIQUE, -- Уникальный логин клиента\npassword_hash VARCHAR(255), -- Хэш пароля клиента\nsalt VARCHAR(255), -- Соль для хеширования пароля\nreg_date TIMESTAMP -- Дата регистрации на сайте\n);",
+      "Cosine HR": 0.7631,
+      "Cosine AI": 0.4923,
+      "Эталон выбран": "hr",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 4,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Дополнительные поля",
+            "matched": true,
+            "matched_keywords": [
+              "timestamp"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Первичный/внешний ключи",
+            "matched": true,
+            "matched_keywords": [
+              "primary key",
+              "unique",
+              "client_id",
+              "city_id"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Типы данных",
+            "matched": true,
+            "matched_keywords": [
+              "number",
+              "client_id",
+              "возраст"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Нормализация",
+            "matched": true,
+            "matched_keywords": [
+              "3nf"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 4,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 8.2,
+      "Cosine (1..10 base)": 7.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 7.36,
+      "Length vs AI etalon": {
+        "cand_len": 1861,
+        "ai_etalon_len": 986,
+        "ratio": 1.861,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 7.9,
+      "Комментарий": "Ответ в целом соответствует эталону, но есть небольшие упущения или неточности в деталях."
+    },
+    {
+      "Номер вопроса": "2",
+      "Ответ кандидата": "Таблица client_info (информация о клиенте):\nCREATE TABLE client_info (\nclient_id NUMBER PRIMARY KEY, -- Уникальный ID клиента\nclient_name VARCHAR(255), -- Имя клиента\nclient_surname VARCHAR(255), -- Фамилия клиента\nbirth_date DATE, -- Дата рождения клиента (вместо возраста, это добавляет\nвозможность, например, делать скидки клиентам ко дню рождения клиентов магазина, также не\nбудет такой проблемы, как обновление базы для актуализации возраста клиентов)\nCONSTRAINT fk_client FOREIGN KEY (client_id) REFERENCES clients(client_id)\n);",
+      "Cosine HR": 0.5673,
+      "Cosine AI": 0.5743,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 2,
+        "criteria_max": 5,
+        "criteria_details": [
+          {
+            "name": "Понимание проблемы отчетности",
+            "matched": true,
+            "matched_keywords": [
+              "скидки"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Доработка под историчность",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Нормализация и 3НФ",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Внешние/первичные ключи",
+            "matched": true,
+            "matched_keywords": [
+              "foreign key",
+              "primary key"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Агрегаты для отчетности",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 2,
+        "failed_count": 3
+      },
+      "Criteria (1..10)": 4.6,
+      "Cosine (1..10 base)": 2.8,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 3.34,
+      "Length vs AI etalon": {
+        "cand_len": 534,
+        "ai_etalon_len": 656,
+        "ratio": 0.822,
+        "delta_score": -0.27
+      },
+      "Оценка (final)": 3.1,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "3",
+      "Ответ кандидата": "Таблица городов (cities)\nХранит уникальные города с их ID и названиями.\nCREATE TABLE cities (\ncity_id NUMBER PRIMARY KEY, -- Уникальный ID города\ncity_name VARCHAR(255) NOT NULL -- Название города\n);",
+      "Cosine HR": 0.3108,
+      "Cosine AI": 0.4807,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 0,
+        "criteria_max": 10,
+        "criteria_details": [
+          {
+            "name": "Алиасы атрибутов",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Избыточные атрибуты",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Явный JOIN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Название таблицы EMPLOYEE",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Сравнение с NULL",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Подзапрос и IN",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Регистр города",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "HAVING",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Условие \"более\"",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "GROUP BY",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          }
+        ],
+        "passed_count": 0,
+        "failed_count": 10
+      },
+      "Criteria (1..10)": 1.0,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 1.0,
+      "Length vs AI etalon": {
+        "cand_len": 199,
+        "ai_etalon_len": 811,
+        "ratio": 0.272,
+        "delta_score": -1.09
+      },
+      "Оценка (final)": 1.0,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    },
+    {
+      "Номер вопроса": "4",
+      "Ответ кандидата": "Связь клиента и города (client_city)\nПромежуточная таблица, связывающая клиентов с городами. Это нужно для соблюдения 3NF, где\nкаждый атрибут в таблице клиентов должен зависеть только от первичного ключа.\nCREATE TABLE client_city (\nclient_id NUMBER, -- ID клиента\ncity_id NUMBER, -- ID города\nCONSTRAINT fk_client FOREIGN KEY (client_id) REFERENCES clients(client_id),\nCONSTRAINT fk_city FOREIGN KEY (city_id) REFERENCES cities(city_id)\n);\n5. Дополнительно можно создать таблицы для email и телефона\nЭто полезно, если у одного клиента может быть несколько email-адресов или телефонов (многие-\nко-многим).\nТаблица emails:\nCREATE TABLE emails (\nemail_id NUMBER PRIMARY KEY, -- Уникальный ID email\nclient_id NUMBER, -- ID клиента\nemail VARCHAR(255), -- Email клиента\nCONSTRAINT fk_client_email FOREIGN KEY (client_id) REFERENCES clients(client_id)\n);\n6. Таблица phones:\nCREATE TABLE phones (\nphone_id NUMBER PRIMARY KEY, -- Уникальный ID телефона\nclient_id NUMBER, -- ID клиента\nphone VARCHAR(15), -- Телефон клиента\nCONSTRAINT fk_client_phone FOREIGN KEY (client_id) REFERENCES clients(client_id)\n);\nСвязи:\nТаблица clients связана с таблицей client_info через внешний ключ client_id\nТаблица clients связана с таблицей client_city через внешний ключ client_id\nТаблица cities связана с таблицей client_city через внешний ключ city_id\nТаблицы emails и phones связаны с таблицей clients через внешний ключ client_id\n2. Представьте, что вы устроились работать Дата-инженером в некоторый интернет магазин. До\nвас в этой компании уже работал один разработчик, который придумал небольшую базу данных\nдля этого магазина и потом неожиданно уволился. Ваша задача провести проверку существующей\nархитектуры и решить корректна ли она илиможно внести некоторые доработки. Вы обратили\nвнимание на таблицу с информацией о товарах магазина.\nТаблица имеет следующую схему:\nitems (\nitem_id number, --уникальный id товара\nitem_name varchar(255), --наименование товара\nitem_cost number –стоимость товара\n);\nГлядя на эту таблицу вы вспоминаете, что мы живём в рыночной экономике и цена, если не\nкаждый день, то каждый месяц может меняться. К примеру, сезонные повышения цен или\nнаоборот скидки (перед началом учебного года или новым годом). Так же вы знаете что у\nмагазина есть отдел финансовой отчётности, в котором сотрудникам нужно строить различныt\nотчёты (о доходах например) за разные промежутки времени, в том числе и за прошлые месяцы и\nдаже прошлые года. Как бы вы доработали архитектуру таблицы, чтобы обеспечить историческое\nхранениестоимости товара?\nОТВЕТ\nЯ бы не смог ограничиться одной таблицей, так как корпоративное хранилище данных требует\nнормализации для минимизации дублирования и поддержания целостности данных. Для\nэффективного хранения и анализа информации необходимо разделить данные на логически\nнезависимые таблицы. Это позволит не только избежать избыточности, но и обеспечит гибкость\nпри расширении и модификации базы, позволяя корректно хранить исторические данные и легко\nинтегрировать новые функции, такие как отчетность.\nПример:\n1. Таблица items (основная информация о товарах):\nЭта таблица будет хранить информацию о самих товарах.\nCREATE TABLE items (\nitem_id NUMBER PRIMARY KEY, -- Уникальный ID товара\nitem_name VARCHAR(255) NOT NULL -- Наименование товара\n);\n2. Таблица item_prices (история изменения цен):\nДля того чтобы учитывать историю изменения цен на товары, создаем таблицу с историей цен.\nCREATE TABLE item_prices (\nprice_id NUMBER PRIMARY KEY, -- Уникальный ID записи о цене\nitem_id NUMBER NOT NULL, -- ID товара (связь с таблицей items)\nitem_cost NUMBER NOT NULL, -- Стоимость товара\nstart_date DATE NOT NULL, -- Дата начала действия цены\nend_date DATE, -- Дата окончания действия цены (NULL, если цена актуальна)\nCONSTRAINT fk_item FOREIGN KEY (item_id) REFERENCES items(item_id)\n);\n3. Таблица promotions (информация о скидках):\nCREATE TABLE promotions (\npromo_id NUMBER PRIMARY KEY, -- Уникальный ID промо-акции\npromotion_name VARCHAR(255) NOT NULL -- Название или описание промо-акции\n);\n4. Таблица promotion_items (история скидок на товары):\nCREATE TABLE promotion_items (\npromo_item_id NUMBER PRIMARY KEY, -- Уникальный ID записи\npromo_id NUMBER NOT NULL, -- ID промо-акции (связь с таблицей promotions)\nitem_id NUMBER NOT NULL, -- ID товара (связь с таблицей items)\ndiscount_percent NUMBER NOT NULL, -- Процент скидки\nstart_date DATE NOT NULL, -- Дата начала действия скидки\nend_date DATE, -- Дата окончания действия скидки\nCONSTRAINT fk_promo FOREIGN KEY (promo_id) REFERENCES promotions(promo_id),\nCONSTRAINT fk_item FOREIGN KEY (item_id) REFERENCES items(item_id)\n);\nТаблицы:\nТаблица items хранит информацию о товаре.\nТаблица item_prices хранит историю цен на товар.\nТаблица promotions хранит информацию о промо-акциях (общая информация, например,\nназвание или тип акции).\nТаблица promotion_items хранит историю применения скидок к товарам, связывая товары с\nпромо-акциями.\n3. Требуется проверить запрос на корректность и исправить там ошибки, если они есть.\nСуществует учебная схема HR, содержащая таблицы: employees, departments и locations\nНеобходимо получить все отделы0, расположенные в Сеуле в которых все сотрудники, не\nимеющие менеджера, зарабатывают в общей сложности более 100000. Для решения задачи был\nнаписан следующий запрос:\nSELECT DEPARTMENT_ID,\nDEPARTMENT_NAME,\nSUM(SALARY) TOTAL_SALARY\nFROM EMPLOYEE E, DEPARTMENTS D\nWHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND MANAGER_ID = NULL AND LOCATION_ID =\n(SELECT LOCATION_ID FROM LOCATIONS WHERE CITY = 'SEOUL') AND SUM(SALARY) >= 100000 GROUP\nBY DEPARTMENT_NAME\nОТВЕТ\n1. Ошибка в группировке, не учитывается поле DEPARTMENT_ID\n2. WHERE E.DEPARTMENT_ID = D.DEPARTMENT_ID AND MANAGER_ID = NULL AND LOCATION_ID =\n(SELECT LOCATION_ID FROM LOCATIONS WHERE CITY = 'SEOUL') AND SUM(SALARY) >= 100000 – вот\nэто вы забавно придумали ))))\nНе хватает джоинов, фильтр по зарплате надо перенести в HAVING, тк SUM() – агрегатная функция,\nподзапрос для фильтрации города убираем, также по формулировке (зарабатывают в общей\nсложности более 100000), наверное лучше использовать знак >.\n3. FROM EMPLOYEE E, DEPARTMENTS D очевидно ошибка\nПример исправленного запроса:\nSELECT\nD.DEPARTMENT_ID\n,D.DEPARTMENT_NAME\n,SUM(E.SALARY) AS TOTAL_SALARY\nFROM\nEMPLOYEES E\nINNER JOIN DEPARTMENTS D\nON E.DEPARTMENT_ID = D.DEPARTMENT_ID\nINNER JOIN LOCATIONS L\nON D.LOCATION_ID = L.LOCATION_ID\nWHERE\nE.MANAGER_ID IS NULL\nAND L.CITY = 'SEOUL'\nGROUP BY\nD.DEPARTMENT_ID, D.DEPARTMENT_NAME\nHAVING\nSUM(E.SALARY) > 100000;\n4. В некоторой комнате на пол уронили карандаш. Объясните почему вы не можете через него\nперепрыгнуть?\nОТВЕТ\nЗдесь можно придумать много решений.\n1. Самое очевидное – зачем в принципе прыгать через карандаш? Его можно просто поднять или\nвзять другой карандаш, если некогда лазать по полу в поисках карандаша.\n2. Карандаш мог закатиться под мебель, например, под стол – через него нельзя перепрыгнуть.\nРовно также, если он укатился в угол комнаты или к стене, если комната объята пламенем или\nзатоплена водой.\n3. В некоторой комнате уронили карандаш, в некоторой, это какой и где конкретно, я в этой\nкомнате нахожусь? Если нет, то я не могу через него перепрыгнуть.\n4. И все остальные истории с уточняющими вопросами, поскольку без них можно думать\nбесконечно много.",
+      "Cosine HR": 0.2534,
+      "Cosine AI": 0.3213,
+      "Эталон выбран": "ai",
+      "Criteria used": true,
+      "Criteria pack": {
+        "criteria_score": 3,
+        "criteria_max": 4,
+        "criteria_details": [
+          {
+            "name": "Скрытое условие",
+            "matched": true,
+            "matched_keywords": [
+              "к стене",
+              "угол",
+              "в угол",
+              "мебель",
+              "под стол"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Конкретная причина",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": false,
+            "passed": false
+          },
+          {
+            "name": "Логическая обоснованность",
+            "matched": true,
+            "matched_keywords": [
+              "так как"
+            ],
+            "inverted": false,
+            "passed": true
+          },
+          {
+            "name": "Отсутствие ошибок",
+            "matched": false,
+            "matched_keywords": [],
+            "inverted": true,
+            "passed": true
+          }
+        ],
+        "passed_count": 3,
+        "failed_count": 1
+      },
+      "Criteria (1..10)": 7.75,
+      "Cosine (1..10 base)": 1.0,
+      "Combined (0.7*cosine + 0.3*criteria) before penalties": 3.02,
+      "Length vs AI etalon": {
+        "cand_len": 7239,
+        "ai_etalon_len": 258,
+        "ratio": 25.24,
+        "delta_score": 0.5
+      },
+      "Оценка (final)": 3.5,
+      "Комментарий": "Низкое соответствие: ответ содержит существенные ошибки, пропуски или нелогичные рассуждения."
+    }
+  ]
+}
